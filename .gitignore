@@ -1,1 +1,10 @@
 apache-jena-6.4.0/
+
+Backend/.venv/
+
+Backend/.env
+frontend/.env
+
+
+Backend/app/__pycache__/
+
