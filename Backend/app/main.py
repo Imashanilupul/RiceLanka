@@ -4,6 +4,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 
 from app.routes.dashboard import router as dashboardRouter
+from app.routes.districts import router as districtsRouter
+from app.routes.irrigation import router as irrigationRouter
+from app.routes.records import router as recordsRouter
+from app.routes.varieties import router as varietiesRouter
 
 app = FastAPI(
     title="RiceLanka API",
@@ -32,5 +36,25 @@ def health():
 
 app.include_router(
     dashboardRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    districtsRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    recordsRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    irrigationRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    varietiesRouter,
     prefix="/api",
 )

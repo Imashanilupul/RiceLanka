@@ -237,6 +237,14 @@ Base URL: `http://localhost:8000`
 | GET | `/api/dashboard/national-trends` | National production/yield/extent history sorted chronologically | — |
 | GET | `/api/dashboard/top-districts` | Districts ranked by total production (MT) | `limit` (1–25, default 10), `season_id` (optional) |
 | GET | `/api/dashboard/yield-ranking` | Districts ranked by average yield (kg/ha) | `limit` (1–25, default 10), `season_id` (optional) |
+| GET | `/api/districts` | All districts with province and latest season summary | — |
+| GET | `/api/districts/{district_id}` | District detail with records, irrigation records, and varieties | — |
+| GET | `/api/records` | District paddy statistics records, newest season first | `district_id`, `season_id` (optional), `limit` (1–200, default 100), `offset` |
+| GET | `/api/records/{record_id}` | Single district record with its irrigation breakdown | — |
+| GET | `/api/irrigation` | Irrigation statistics by district and season | `district_id`, `season_id`, `irrigation_system_id` (optional), `limit` (1–300, default 100), `offset` |
+| GET | `/api/irrigation/{record_id}` | Single irrigation record | — |
+| GET | `/api/varieties` | All paddy varieties with traits and sources | `district_id` (optional) |
+| GET | `/api/varieties/{variety_id}` | Single paddy variety | — |
 
 **Response shapes**
 
@@ -257,7 +265,7 @@ Base URL: `http://localhost:8000`
 |---|---|---|
 | `/` | Dashboard | Implemented |
 | `/analytics` | Analytics | Placeholder |
-| `/districts` | Districts | Placeholder |
+| `/districts` | Districts | Implemented |
 | `/varieties` | Rice Varieties | Placeholder |
 | `/irrigation` | Irrigation | Placeholder |
 | `/knowledge-graph` | Knowledge Graph | Placeholder |
