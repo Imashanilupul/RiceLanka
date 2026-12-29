@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 
+from app.routes.dashboard import router as dashboardRouter
+
 app = FastAPI(
     title="RiceLanka API",
     description="Sri Lankan Paddy Cultivation Knowledge Graph API",
@@ -26,3 +28,9 @@ def root():
 @app.get("/api/health")
 def health():
     return {"status": "healthy"}
+
+
+app.include_router(
+    dashboardRouter,
+    prefix="/api",
+)
