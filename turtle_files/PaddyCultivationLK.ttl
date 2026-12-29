@@ -1,0 +1,2545 @@
+@prefix : <http://example.org/paddycultivationlk#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/paddycultivationlk> a owl:Ontology ;
+    dct:title "PaddyCultivationLK_Sri_Lankan_Paddy_Cultivation_Knowledge_Graph"@en ;
+    rdfs:comment "District_paddy_statistics:_Department_of_Census_and_Statistics_(DCS),_Sri_Lanka._Variety_facts:_Department_of_Agriculture_(RRDI)._Metric_values_for_district_records_are_converted_from_DCS_imperial_tables_(1_acre_=_0.40468564_ha;_1_bushel_of_paddy_=_20.87_kg)."@en ;
+    owl:versionInfo "1.0_(2026-12-29)" .
+
+:Ampara_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ampara_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 76.31 ;
+    :averageYieldKgPerHa 3935.0 ;
+    :forDistrict :Ampara ;
+    :harvestedExtentAcres 185188 ;
+    :harvestedExtentHa 74942.9 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Ampara_Maha_2024_2025_Major,
+        :Ampara_Maha_2024_2025_Minor,
+        :Ampara_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 176984 ;
+    :netHarvestedExtentHa 71622.9 ;
+    :productionMt 281870.0 ;
+    :productionThousandBushels 13506 ;
+    :sownExtentAcres 201285 ;
+    :sownExtentHa 81457.1 .
+
+:Anuradhapura_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 82.67 ;
+    :averageYieldKgPerHa 4263.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 314324 ;
+    :harvestedExtentHa 127202.4 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Anuradhapura_Maha_2024_2025_Major,
+        :Anuradhapura_Maha_2024_2025_Minor,
+        :Anuradhapura_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 252748 ;
+    :netHarvestedExtentHa 102283.5 ;
+    :productionMt 436078.0 ;
+    :productionThousandBushels 20895 ;
+    :sownExtentAcres 315100 ;
+    :sownExtentHa 127516.4 .
+
+:Anuradhapura_Yala_2023 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2023_Yala"@en ;
+    :averageYieldBuPerAcre 83.44 ;
+    :averageYieldKgPerHa 4303.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 160253 ;
+    :harvestedExtentHa 64852.1 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Anuradhapura_Yala_2023_Major,
+        :Anuradhapura_Yala_2023_Minor,
+        :Anuradhapura_Yala_2023_Rainfed ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :netHarvestedExtentAcres 128859 ;
+    :netHarvestedExtentHa 52147.4 ;
+    :productionMt 224394.0 ;
+    :productionThousandBushels 10752 ;
+    :sownExtentAcres 161913 ;
+    :sownExtentHa 65523.9 .
+
+:ApplyingFertilizer a :FertilizerApplication,
+        owl:NamedIndividual ;
+    rdfs:label "Applying_fertilizer"@en .
+
+:ApplyingPestControl a :PestControl,
+        owl:NamedIndividual ;
+    rdfs:label "Controlling_pests"@en .
+
+:At362 a :PaddyVariety,
+        owl:NamedIndividual ;
+    rdfs:label "At_362"@en ;
+    :hasGrainShape :LongMedium ;
+    :hasPericarpColour :RedPericarp ;
+    :hasSource :DOA_Distribution,
+        :DOA_RRDI ;
+    :maturityDays 110 ;
+    :releaseYear 2002 ;
+    :reportedYieldTPerHa 7.0 ;
+    :widelyCultivatedIn :Ampara,
+        :Hambantota .
+
+:Badulla_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Badulla_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 77.06 ;
+    :averageYieldKgPerHa 3974.0 ;
+    :forDistrict :Badulla ;
+    :harvestedExtentAcres 62509 ;
+    :harvestedExtentHa 25296.5 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Badulla_Maha_2024_2025_Major,
+        :Badulla_Maha_2024_2025_Minor,
+        :Badulla_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 53133 ;
+    :netHarvestedExtentHa 21502.2 ;
+    :productionMt 85441.0 ;
+    :productionThousandBushels 4094 ;
+    :sownExtentAcres 62509 ;
+    :sownExtentHa 25296.5 .
+
+:Batticaloa_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Batticaloa_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 48.99 ;
+    :averageYieldKgPerHa 2526.0 ;
+    :forDistrict :Batticaloa ;
+    :harvestedExtentAcres 173697 ;
+    :harvestedExtentHa 70292.7 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Batticaloa_Maha_2024_2025_Major,
+        :Batticaloa_Maha_2024_2025_Minor,
+        :Batticaloa_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 153305 ;
+    :netHarvestedExtentHa 62040.3 ;
+    :productionMt 156754.0 ;
+    :productionThousandBushels 7511 ;
+    :sownExtentAcres 176772 ;
+    :sownExtentHa 71537.1 .
+
+:Bg252 a :PaddyVariety,
+        owl:NamedIndividual ;
+    rdfs:label "Bg_252"@en ;
+    :hasGrainShape :Short ;
+    :hasPericarpColour :RedPericarp ;
+    :hasSource :DOA_RRDI ;
+    :maturityDays 85 ;
+    :recommendedFor "Areas_with_rainfed_cultivation"^^xsd:string ;
+    :releaseYear 2016 ;
+    :reportedYieldTPerHa 4.2 .
+
+:Bg300 a :PaddyVariety,
+        owl:NamedIndividual ;
+    rdfs:label "Bg_300"@en ;
+    :hasGrainShape :IntermediateBold ;
+    :hasPericarpColour :WhitePericarp ;
+    :hasSource :DOA_Distribution,
+        :DOA_RRDI ;
+    :maturityDays 93 ;
+    :recommendedFor "General_cultivation"^^xsd:string ;
+    :reportedYieldTPerHa 5.0 ;
+    :widelyCultivatedIn :Kurunegala .
+
+:Bg350 a :PaddyVariety,
+        owl:NamedIndividual ;
+    rdfs:label "Bg_350"@en ;
+    :hasGrainShape :LongMedium ;
+    :hasPericarpColour :RedPericarp ;
+    :hasSource :DOA_RRDI ;
+    :maturityDays 105 ;
+    :recommendedFor "General_cultivation"^^xsd:string ;
+    :releaseYear 1986 ;
+    :reportedYieldTPerHa 8.5 .
+
+:Bg352 a :PaddyVariety,
+        owl:NamedIndividual ;
+    rdfs:label "Bg_352"@en ;
+    :hasSource :DOA_Distribution,
+        :DOA_RRDI ;
+    :releaseYear 1992 ;
+    :widelyCultivatedIn :Kurunegala .
+
+:Broadcasting a :Sowing,
+        owl:NamedIndividual ;
+    rdfs:label "Broadcast_sowing"@en .
+
+:Colombo_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Colombo_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 55.67 ;
+    :averageYieldKgPerHa 2871.0 ;
+    :forDistrict :Colombo ;
+    :harvestedExtentAcres 8155 ;
+    :harvestedExtentHa 3300.2 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Colombo_Maha_2024_2025_Major,
+        :Colombo_Maha_2024_2025_Minor,
+        :Colombo_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 6932 ;
+    :netHarvestedExtentHa 2805.3 ;
+    :productionMt 8055.0 ;
+    :productionThousandBushels 386 ;
+    :sownExtentAcres 8178 ;
+    :sownExtentHa 3309.5 .
+
+:Galle_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Galle_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 57.57 ;
+    :averageYieldKgPerHa 2969.0 ;
+    :forDistrict :Galle ;
+    :harvestedExtentAcres 18294 ;
+    :harvestedExtentHa 7403.3 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Galle_Maha_2024_2025_Minor,
+        :Galle_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 14317 ;
+    :netHarvestedExtentHa 5793.9 ;
+    :productionMt 17196.0 ;
+    :productionThousandBushels 824 ;
+    :sownExtentAcres 18449 ;
+    :sownExtentHa 7466.0 .
+
+:Gampaha_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Gampaha_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 64.04 ;
+    :averageYieldKgPerHa 3303.0 ;
+    :forDistrict :Gampaha ;
+    :harvestedExtentAcres 24486 ;
+    :harvestedExtentHa 9909.1 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Gampaha_Maha_2024_2025_Major,
+        :Gampaha_Maha_2024_2025_Minor,
+        :Gampaha_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 20813 ;
+    :netHarvestedExtentHa 8422.7 ;
+    :productionMt 27819.0 ;
+    :productionThousandBushels 1333 ;
+    :sownExtentAcres 24527 ;
+    :sownExtentHa 9925.7 .
+
+:Hambantota_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Hambantota_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 111.03 ;
+    :averageYieldKgPerHa 5726.0 ;
+    :forDistrict :Hambantota ;
+    :harvestedExtentAcres 89389 ;
+    :harvestedExtentHa 36174.4 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Hambantota_Maha_2024_2025_Major,
+        :Hambantota_Maha_2024_2025_Minor,
+        :Hambantota_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 78099 ;
+    :netHarvestedExtentHa 31605.5 ;
+    :productionMt 180963.0 ;
+    :productionThousandBushels 8671 ;
+    :sownExtentAcres 89794 ;
+    :sownExtentHa 36338.3 .
+
+:HarvestingPaddy a :Harvesting,
+        owl:NamedIndividual ;
+    rdfs:label "Harvesting_paddy"@en .
+
+:HighYieldDistrict a owl:Class ;
+    rdfs:label "HighYieldDistrict"@en ;
+    rdfs:comment "District_with_at_least_one_high_yield_record."@en ;
+    rdfs:subClassOf :District ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :District [ a owl:Restriction ;
+                        owl:onProperty :hasRecord ;
+                        owl:someValuesFrom :HighYieldRecord ] ) ] .
+
+:Jaffna_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Jaffna_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 43.57 ;
+    :averageYieldKgPerHa 2247.0 ;
+    :forDistrict :Jaffna ;
+    :harvestedExtentAcres 24079 ;
+    :harvestedExtentHa 9744.4 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Jaffna_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 21368 ;
+    :netHarvestedExtentHa 8647.3 ;
+    :productionMt 19429.0 ;
+    :productionThousandBushels 931 ;
+    :sownExtentAcres 28051 ;
+    :sownExtentHa 11351.8 .
+
+:Kalutara_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kalutara_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 52.90 ;
+    :averageYieldKgPerHa 2728.0 ;
+    :forDistrict :Kalutara ;
+    :harvestedExtentAcres 23796 ;
+    :harvestedExtentHa 9629.9 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Kalutara_Maha_2024_2025_Major,
+        :Kalutara_Maha_2024_2025_Minor,
+        :Kalutara_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 21952 ;
+    :netHarvestedExtentHa 8883.7 ;
+    :productionMt 24230.0 ;
+    :productionThousandBushels 1161 ;
+    :sownExtentAcres 23805 ;
+    :sownExtentHa 9633.5 .
+
+:Kandy_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kandy_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 67.50 ;
+    :averageYieldKgPerHa 3481.0 ;
+    :forDistrict :Kandy ;
+    :harvestedExtentAcres 27679 ;
+    :harvestedExtentHa 11201.3 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Kandy_Maha_2024_2025_Major,
+        :Kandy_Maha_2024_2025_Minor,
+        :Kandy_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 21889 ;
+    :netHarvestedExtentHa 8858.2 ;
+    :productionMt 30824.0 ;
+    :productionThousandBushels 1477 ;
+    :sownExtentAcres 27682 ;
+    :sownExtentHa 11202.5 .
+
+:Kegalle_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kegalle_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 72.57 ;
+    :averageYieldKgPerHa 3742.0 ;
+    :forDistrict :Kegalle ;
+    :harvestedExtentAcres 15164 ;
+    :harvestedExtentHa 6136.7 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Kegalle_Maha_2024_2025_Minor,
+        :Kegalle_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 14206 ;
+    :netHarvestedExtentHa 5749.0 ;
+    :productionMt 21516.0 ;
+    :productionThousandBushels 1031 ;
+    :sownExtentAcres 15182 ;
+    :sownExtentHa 6143.9 .
+
+:Kilinochchi_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kilinochchi_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 48.76 ;
+    :averageYieldKgPerHa 2515.0 ;
+    :forDistrict :Kilinochchi ;
+    :harvestedExtentAcres 68709 ;
+    :harvestedExtentHa 27805.5 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Kilinochchi_Maha_2024_2025_Major,
+        :Kilinochchi_Maha_2024_2025_Minor,
+        :Kilinochchi_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 60972 ;
+    :netHarvestedExtentHa 24674.5 ;
+    :productionMt 62046.0 ;
+    :productionThousandBushels 2973 ;
+    :sownExtentAcres 68850 ;
+    :sownExtentHa 27862.6 .
+
+:Kurunegala_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kurunegala_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 77.22 ;
+    :averageYieldKgPerHa 3982.0 ;
+    :forDistrict :Kurunegala ;
+    :harvestedExtentAcres 201002 ;
+    :harvestedExtentHa 81342.6 ;
+    :hasDominantIrrigation :MinorScheme ;
+    :hasIrrigationRecord :Kurunegala_Maha_2024_2025_Major,
+        :Kurunegala_Maha_2024_2025_Minor,
+        :Kurunegala_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 201002 ;
+    :netHarvestedExtentHa 81342.6 ;
+    :productionMt 323944.0 ;
+    :productionThousandBushels 15522 ;
+    :sownExtentAcres 202407 ;
+    :sownExtentHa 81911.2 .
+
+:LowYieldRecord a owl:Class ;
+    rdfs:label "LowYieldRecord"@en ;
+    rdfs:comment "District_average_below_3000_kg/ha."@en ;
+    rdfs:subClassOf :DistrictSeasonRecord ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :DistrictSeasonRecord [ a owl:Restriction ;
+                        owl:onProperty :averageYieldKgPerHa ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:maxExclusive 3000.0 ] ) ] ] ) ] .
+
+:MajorProductionRecord a owl:Class ;
+    rdfs:label "MajorProductionRecord"@en ;
+    rdfs:comment "Production_of_200,000_MT_or_more_in_one_season."@en ;
+    rdfs:subClassOf :DistrictSeasonRecord ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :DistrictSeasonRecord [ a owl:Restriction ;
+                        owl:onProperty :productionMt ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:minInclusive 200000.0 ] ) ] ] ) ] .
+
+:Mannar_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mannar_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 92.63 ;
+    :averageYieldKgPerHa 4777.0 ;
+    :forDistrict :Mannar ;
+    :harvestedExtentAcres 51469 ;
+    :harvestedExtentHa 20828.8 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Mannar_Maha_2024_2025_Major,
+        :Mannar_Maha_2024_2025_Minor,
+        :Mannar_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 49143 ;
+    :netHarvestedExtentHa 19887.5 ;
+    :productionMt 95000.0 ;
+    :productionThousandBushels 4552 ;
+    :sownExtentAcres 52152 ;
+    :sownExtentHa 21105.2 .
+
+:Matale_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matale_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 87.42 ;
+    :averageYieldKgPerHa 4508.0 ;
+    :forDistrict :Matale ;
+    :harvestedExtentAcres 43933 ;
+    :harvestedExtentHa 17779.1 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Matale_Maha_2024_2025_Major,
+        :Matale_Maha_2024_2025_Minor,
+        :Matale_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 39509 ;
+    :netHarvestedExtentHa 15988.7 ;
+    :productionMt 72084.0 ;
+    :productionThousandBushels 3454 ;
+    :sownExtentAcres 43955 ;
+    :sownExtentHa 17788.0 .
+
+:Matara_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matara_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 67.47 ;
+    :averageYieldKgPerHa 3479.0 ;
+    :forDistrict :Matara ;
+    :harvestedExtentAcres 26709 ;
+    :harvestedExtentHa 10808.7 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Matara_Maha_2024_2025_Major,
+        :Matara_Maha_2024_2025_Minor,
+        :Matara_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 21087 ;
+    :netHarvestedExtentHa 8533.6 ;
+    :productionMt 29677.0 ;
+    :productionThousandBushels 1422 ;
+    :sownExtentAcres 26716 ;
+    :sownExtentHa 10811.6 .
+
+:Monaragala_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Monaragala_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 80.28 ;
+    :averageYieldKgPerHa 4140.0 ;
+    :forDistrict :Monaragala ;
+    :harvestedExtentAcres 88558 ;
+    :harvestedExtentHa 35838.2 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Monaragala_Maha_2024_2025_Major,
+        :Monaragala_Maha_2024_2025_Minor,
+        :Monaragala_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 86787 ;
+    :netHarvestedExtentHa 35121.5 ;
+    :productionMt 145401.0 ;
+    :productionThousandBushels 6967 ;
+    :sownExtentAcres 88558 ;
+    :sownExtentHa 35838.2 .
+
+:Mullaitivu_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mullaitivu_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 56.77 ;
+    :averageYieldKgPerHa 2928.0 ;
+    :forDistrict :Mullaitivu ;
+    :harvestedExtentAcres 53416 ;
+    :harvestedExtentHa 21616.7 ;
+    :hasDominantIrrigation :Rainfed ;
+    :hasIrrigationRecord :Mullaitivu_Maha_2024_2025_Major,
+        :Mullaitivu_Maha_2024_2025_Minor,
+        :Mullaitivu_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 50398 ;
+    :netHarvestedExtentHa 20395.3 ;
+    :productionMt 59709.0 ;
+    :productionThousandBushels 2861 ;
+    :sownExtentAcres 63352 ;
+    :sownExtentHa 25637.6 .
+
+:NuwaraEliya_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Nuwara_Eliya_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 61.83 ;
+    :averageYieldKgPerHa 3189.0 ;
+    :forDistrict :NuwaraEliya ;
+    :harvestedExtentAcres 10766 ;
+    :harvestedExtentHa 4356.8 ;
+    :hasDominantIrrigation :MinorScheme ;
+    :hasIrrigationRecord :NuwaraEliya_Maha_2024_2025_Major,
+        :NuwaraEliya_Maha_2024_2025_Minor,
+        :NuwaraEliya_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 6067 ;
+    :netHarvestedExtentHa 2455.2 ;
+    :productionMt 7826.0 ;
+    :productionThousandBushels 375 ;
+    :sownExtentAcres 10809 ;
+    :sownExtentHa 4374.2 .
+
+:Ploughing a :LandPreparation,
+        owl:NamedIndividual ;
+    rdfs:label "Ploughing_and_land_preparation"@en .
+
+:Polonnaruwa_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 92.98 ;
+    :averageYieldKgPerHa 4795.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 172069 ;
+    :harvestedExtentHa 69633.9 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Polonnaruwa_Maha_2024_2025_Major,
+        :Polonnaruwa_Maha_2024_2025_Minor,
+        :Polonnaruwa_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 152212 ;
+    :netHarvestedExtentHa 61598.0 ;
+    :productionMt 295373.0 ;
+    :productionThousandBushels 14153 ;
+    :sownExtentAcres 173407 ;
+    :sownExtentHa 70175.3 .
+
+:Polonnaruwa_Yala_2023 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2023_Yala"@en ;
+    :averageYieldBuPerAcre 95.39 ;
+    :averageYieldKgPerHa 4919.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 163065 ;
+    :harvestedExtentHa 65990.1 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Polonnaruwa_Yala_2023_Major,
+        :Polonnaruwa_Yala_2023_Minor,
+        :Polonnaruwa_Yala_2023_Rainfed ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :netHarvestedExtentAcres 144247 ;
+    :netHarvestedExtentHa 58374.7 ;
+    :productionMt 287171.0 ;
+    :productionThousandBushels 13760 ;
+    :sownExtentAcres 163170 ;
+    :sownExtentHa 66032.6 .
+
+:Puttalam_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Puttalam_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 77.04 ;
+    :averageYieldKgPerHa 3973.0 ;
+    :forDistrict :Puttalam ;
+    :harvestedExtentAcres 48982 ;
+    :harvestedExtentHa 19822.3 ;
+    :hasDominantIrrigation :MinorScheme ;
+    :hasIrrigationRecord :Puttalam_Maha_2024_2025_Major,
+        :Puttalam_Maha_2024_2025_Minor,
+        :Puttalam_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 41635 ;
+    :netHarvestedExtentHa 16849.1 ;
+    :productionMt 66950.0 ;
+    :productionThousandBushels 3208 ;
+    :sownExtentAcres 49889 ;
+    :sownExtentHa 20189.4 .
+
+:RainfedDominantRecord a owl:Class ;
+    rdfs:label "RainfedDominantRecord"@en ;
+    rdfs:comment "Largest_share_of_sown_extent_is_rainfed."@en ;
+    rdfs:subClassOf :DistrictSeasonRecord ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :DistrictSeasonRecord [ a owl:Restriction ;
+                        owl:hasValue :Rainfed ;
+                        owl:onProperty :hasDominantIrrigation ] ) ] .
+
+:Ratnapura_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ratnapura_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 85.70 ;
+    :averageYieldKgPerHa 4420.0 ;
+    :forDistrict :Ratnapura ;
+    :harvestedExtentAcres 29663 ;
+    :harvestedExtentHa 12004.2 ;
+    :hasDominantIrrigation :MinorScheme ;
+    :hasIrrigationRecord :Ratnapura_Maha_2024_2025_Major,
+        :Ratnapura_Maha_2024_2025_Minor,
+        :Ratnapura_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 25214 ;
+    :netHarvestedExtentHa 10203.7 ;
+    :productionMt 45100.0 ;
+    :productionThousandBushels 2161 ;
+    :sownExtentAcres 29663 ;
+    :sownExtentHa 12004.2 .
+
+:SriLanka_Maha_2017 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2017_Maha"@en ;
+    :averageYieldKgPerHa 4071.0 ;
+    :harvestedExtentHa 383000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Maha_2017 ;
+    :productionMt 1474000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Maha_2018 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2018_Maha"@en ;
+    :averageYieldKgPerHa 4148.0 ;
+    :harvestedExtentHa 620000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Maha_2018 ;
+    :productionMt 2397000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Maha_2019 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2019_Maha"@en ;
+    :averageYieldKgPerHa 4567.0 ;
+    :harvestedExtentHa 724000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Maha_2019 ;
+    :productionMt 3073000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Maha_2023_2024 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2023/2024_Maha"@en ;
+    :averageYieldKgPerHa 3877.0 ;
+    :harvestedExtentHa 785000.0 ;
+    :hasSource :DCS_Maha_2025_26 ;
+    :inSeason :Maha_2023_2024 ;
+    :productionMt 2722000.0 ;
+    rdfs:comment "Revised_DCS_series,_extent_and_production_rounded."@en .
+
+:SriLanka_Maha_2024_2025 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2024/2025_Maha"@en ;
+    :averageYieldKgPerHa 3914.0 ;
+    :harvestedExtentHa 783967.0 ;
+    :hasSource :DCS_PocketBook_2026 ;
+    :inSeason :Maha_2024_2025 ;
+    :productionMt 2745000.0 ;
+    :sownExtentHa 800463.0 .
+
+:SriLanka_Yala_2017 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2017_Yala"@en ;
+    :averageYieldKgPerHa 3895.0 ;
+    :harvestedExtentHa 237000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Yala_2017 ;
+    :productionMt 909000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Yala_2018 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2018_Yala"@en ;
+    :averageYieldKgPerHa 4377.0 ;
+    :harvestedExtentHa 363000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Yala_2018 ;
+    :productionMt 1533000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Yala_2019 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2019_Yala"@en ;
+    :averageYieldKgPerHa 4366.0 ;
+    :harvestedExtentHa 346000.0 ;
+    :hasSource :DCS_Yala_2021 ;
+    :inSeason :Yala_2019 ;
+    :productionMt 1519000.0 ;
+    rdfs:comment "Rounded_to_thousands_as_published._DCS_labels_this_series_by_year."@en .
+
+:SriLanka_Yala_2023 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2023_Yala"@en ;
+    :averageYieldKgPerHa 3822.0 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :netHarvestedExtentHa 440304.0 ;
+    :productionMt 1817391.0 ;
+    rdfs:comment "Yield_as_first_published;_DCS_later_revised_national_average_yields."@en .
+
+:SriLanka_Yala_2025 a :NationalSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka_2025_Yala"@en ;
+    :averageYieldKgPerHa 4760.0 ;
+    :harvestedExtentHa 540944.0 ;
+    :hasSource :DCS_PocketBook_2026 ;
+    :inSeason :Yala_2025 ;
+    :productionMt 2308000.0 ;
+    :sownExtentHa 541422.0 ;
+    rdfs:comment "Provisional."@en .
+
+:Transplanting a :Sowing,
+        owl:NamedIndividual ;
+    rdfs:label "Transplanting"@en .
+
+:Trincomalee_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Trincomalee_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 75.73 ;
+    :averageYieldKgPerHa 3905.0 ;
+    :forDistrict :Trincomalee ;
+    :harvestedExtentAcres 119399 ;
+    :harvestedExtentHa 48319.1 ;
+    :hasDominantIrrigation :MajorScheme ;
+    :hasIrrigationRecord :Trincomalee_Maha_2024_2025_Major,
+        :Trincomalee_Maha_2024_2025_Minor,
+        :Trincomalee_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 110922 ;
+    :netHarvestedExtentHa 44888.5 ;
+    :productionMt 175328.0 ;
+    :productionThousandBushels 8401 ;
+    :sownExtentAcres 119399 ;
+    :sownExtentHa 48319.1 .
+
+:Vavuniya_Maha_2024_2025 a :DistrictSeasonRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Vavuniya_2024/2025_Maha"@en ;
+    :averageYieldBuPerAcre 70.34 ;
+    :averageYieldKgPerHa 3627.0 ;
+    :forDistrict :Vavuniya ;
+    :harvestedExtentAcres 55786 ;
+    :harvestedExtentHa 22575.8 ;
+    :hasDominantIrrigation :MinorScheme ;
+    :hasIrrigationRecord :Vavuniya_Maha_2024_2025_Major,
+        :Vavuniya_Maha_2024_2025_Minor,
+        :Vavuniya_Maha_2024_2025_Rainfed ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :netHarvestedExtentAcres 52634 ;
+    :netHarvestedExtentHa 21300.2 ;
+    :productionMt 77260.0 ;
+    :productionThousandBushels 3702 ;
+    :sownExtentAcres 57501 ;
+    :sownExtentHa 23269.8 .
+
+:Weeding a :WeedControl,
+        owl:NamedIndividual ;
+    rdfs:label "Weeding"@en .
+
+:averageYieldBuPerAcre a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "average_yield_(bushels_per_net_acre,_as_published)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    owl:inverseOf :locatedIn .
+
+:cultivatesVariety a owl:ObjectProperty ;
+    rdfs:label "cultivates_variety"@en ;
+    rdfs:domain :Farmer ;
+    rdfs:range :PaddyVariety .
+
+:cultivationYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "cultivation_year"@en ;
+    rdfs:domain :CultivationSeason ;
+    rdfs:range xsd:string .
+
+:farmsIn a owl:ObjectProperty ;
+    rdfs:label "farms_in"@en ;
+    rdfs:domain :Farmer ;
+    rdfs:range :District .
+
+:harvestedExtentAcres a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "gross_harvested_extent_(acres,_as_published)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:integer .
+
+:harvestedExtentHa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "gross_harvested_extent_(ha)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:hasGrainShape a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_grain_shape"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range :GrainShape .
+
+:hasPericarpColour a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_pericarp_colour"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range :PericarpColour .
+
+:hasSource a owl:ObjectProperty ;
+    rdfs:label "has_source"@en ;
+    rdfs:range :DataSource .
+
+:inSeason a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "in_season"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range :CultivationSeason .
+
+:isIrrigationRecordOf a owl:ObjectProperty ;
+    rdfs:label "is_irrigation_record_of"@en ;
+    owl:inverseOf :hasIrrigationRecord .
+
+:maturityDays a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "maturity_(days)"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range xsd:integer .
+
+:netHarvestedExtentAcres a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "net_harvested_extent_(acres,_as_published)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:integer .
+
+:netHarvestedExtentHa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "net_harvested_extent_(ha)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:performsActivity a owl:ObjectProperty ;
+    rdfs:label "performs_activity"@en ;
+    rdfs:domain :Farmer ;
+    rdfs:range :FarmingActivity .
+
+:productionThousandBushels a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "production_('000_bushels,_as_published)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:integer .
+
+:recommendedFor a owl:DatatypeProperty ;
+    rdfs:label "recommended_for"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range xsd:string .
+
+:releaseYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "year_of_release"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range xsd:integer .
+
+:reportedYieldTPerHa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "reported_average_yield_(t/ha)"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range xsd:decimal .
+
+:sourceURL a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source_URL"@en ;
+    rdfs:domain :DataSource ;
+    rdfs:range xsd:anyURI .
+
+:sownExtentAcres a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sown_extent_(acres,_as_published)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:integer .
+
+:sownExtentHa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sown_extent_(ha)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:usesIrrigation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses_irrigation"@en ;
+    rdfs:domain :IrrigationRecord ;
+    rdfs:range :IrrigationSystem .
+
+:widelyCultivatedIn a owl:ObjectProperty ;
+    rdfs:label "widely_cultivated_in"@en ;
+    rdfs:domain :PaddyVariety ;
+    rdfs:range :District .
+
+:Ampara_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ampara_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 81.90 ;
+    :averageYieldKgPerHa 4224.0 ;
+    :forDistrict :Ampara ;
+    :harvestedExtentAcres 141615 ;
+    :harvestedExtentHa 57309.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 154046 ;
+    :sownExtentHa 62340.2 ;
+    :usesIrrigation :MajorScheme .
+
+:Ampara_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ampara_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 82.46 ;
+    :averageYieldKgPerHa 4253.0 ;
+    :forDistrict :Ampara ;
+    :harvestedExtentAcres 8924 ;
+    :harvestedExtentHa 3611.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10152 ;
+    :sownExtentHa 4108.4 ;
+    :usesIrrigation :MinorScheme .
+
+:Ampara_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ampara_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 51.90 ;
+    :averageYieldKgPerHa 2677.0 ;
+    :forDistrict :Ampara ;
+    :harvestedExtentAcres 34649 ;
+    :harvestedExtentHa 14022.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 37087 ;
+    :sownExtentHa 15008.6 ;
+    :usesIrrigation :Rainfed .
+
+:Anuradhapura_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 97.59 ;
+    :averageYieldKgPerHa 5033.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 139577 ;
+    :harvestedExtentHa 56484.8 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 139805 ;
+    :sownExtentHa 56577.1 ;
+    :usesIrrigation :MajorScheme .
+
+:Anuradhapura_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 72.91 ;
+    :averageYieldKgPerHa 3760.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 131912 ;
+    :harvestedExtentHa 53382.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 132290 ;
+    :sownExtentHa 53535.9 ;
+    :usesIrrigation :MinorScheme .
+
+:Anuradhapura_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 64.14 ;
+    :averageYieldKgPerHa 3308.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 42835 ;
+    :harvestedExtentHa 17334.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 43005 ;
+    :sownExtentHa 17403.5 ;
+    :usesIrrigation :Rainfed .
+
+:Anuradhapura_Yala_2023_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2023_Yala_major"@en ;
+    :averageYieldBuPerAcre 88.49 ;
+    :averageYieldKgPerHa 4564.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 105979 ;
+    :harvestedExtentHa 42888.2 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 106500 ;
+    :sownExtentHa 43099.0 ;
+    :usesIrrigation :MajorScheme .
+
+:Anuradhapura_Yala_2023_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2023_Yala_minor"@en ;
+    :averageYieldBuPerAcre 73.51 ;
+    :averageYieldKgPerHa 3791.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 53248 ;
+    :harvestedExtentHa 21548.7 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 54381 ;
+    :sownExtentHa 22007.2 ;
+    :usesIrrigation :MinorScheme .
+
+:Anuradhapura_Yala_2023_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura_2023_Yala_rainfed"@en ;
+    :averageYieldBuPerAcre 76.97 ;
+    :averageYieldKgPerHa 3969.0 ;
+    :forDistrict :Anuradhapura ;
+    :harvestedExtentAcres 1026 ;
+    :harvestedExtentHa 415.2 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 1032 ;
+    :sownExtentHa 417.6 ;
+    :usesIrrigation :Rainfed .
+
+:Badulla_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Badulla_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 80.44 ;
+    :averageYieldKgPerHa 4148.0 ;
+    :forDistrict :Badulla ;
+    :harvestedExtentAcres 26384 ;
+    :harvestedExtentHa 10677.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 26384 ;
+    :sownExtentHa 10677.2 ;
+    :usesIrrigation :MajorScheme .
+
+:Badulla_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Badulla_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 81.93 ;
+    :averageYieldKgPerHa 4225.0 ;
+    :forDistrict :Badulla ;
+    :harvestedExtentAcres 23464 ;
+    :harvestedExtentHa 9495.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 23464 ;
+    :sownExtentHa 9495.5 ;
+    :usesIrrigation :MinorScheme .
+
+:Badulla_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Badulla_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 60.98 ;
+    :averageYieldKgPerHa 3145.0 ;
+    :forDistrict :Badulla ;
+    :harvestedExtentAcres 12661 ;
+    :harvestedExtentHa 5123.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 12661 ;
+    :sownExtentHa 5123.7 ;
+    :usesIrrigation :Rainfed .
+
+:Batticaloa_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Batticaloa_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 49.05 ;
+    :averageYieldKgPerHa 2530.0 ;
+    :forDistrict :Batticaloa ;
+    :harvestedExtentAcres 72227 ;
+    :harvestedExtentHa 29229.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 74672 ;
+    :sownExtentHa 30218.7 ;
+    :usesIrrigation :MajorScheme .
+
+:Batticaloa_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Batticaloa_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 44.50 ;
+    :averageYieldKgPerHa 2295.0 ;
+    :forDistrict :Batticaloa ;
+    :harvestedExtentAcres 9961 ;
+    :harvestedExtentHa 4031.1 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10236 ;
+    :sownExtentHa 4142.4 ;
+    :usesIrrigation :MinorScheme .
+
+:Batticaloa_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Batticaloa_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 49.44 ;
+    :averageYieldKgPerHa 2550.0 ;
+    :forDistrict :Batticaloa ;
+    :harvestedExtentAcres 91509 ;
+    :harvestedExtentHa 37032.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 91864 ;
+    :sownExtentHa 37176.0 ;
+    :usesIrrigation :Rainfed .
+
+:Colombo_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Colombo_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 63.79 ;
+    :averageYieldKgPerHa 3290.0 ;
+    :forDistrict :Colombo ;
+    :harvestedExtentAcres 735 ;
+    :harvestedExtentHa 297.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 739 ;
+    :sownExtentHa 299.1 ;
+    :usesIrrigation :MajorScheme .
+
+:Colombo_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Colombo_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 65.60 ;
+    :averageYieldKgPerHa 3383.0 ;
+    :forDistrict :Colombo ;
+    :harvestedExtentAcres 1246 ;
+    :harvestedExtentHa 504.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 1246 ;
+    :sownExtentHa 504.2 ;
+    :usesIrrigation :MinorScheme .
+
+:Colombo_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Colombo_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 52.70 ;
+    :averageYieldKgPerHa 2718.0 ;
+    :forDistrict :Colombo ;
+    :harvestedExtentAcres 6174 ;
+    :harvestedExtentHa 2498.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 6193 ;
+    :sownExtentHa 2506.2 ;
+    :usesIrrigation :Rainfed .
+
+:DCS_Maha_2025_26 a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "DCS_Paddy_Statistics_2025/2026_Maha_publication"@en ;
+    :sourceURL "https://www.statistics.gov.lk/Resource/en/Agriculture/paddystatistics/PaddyStatsPages/2025_26_Maha.pdf"^^xsd:anyURI .
+
+:FertilizerApplication a owl:Class ;
+    rdfs:label "FertilizerApplication"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:Galle_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Galle_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 49.90 ;
+    :averageYieldKgPerHa 2573.0 ;
+    :forDistrict :Galle ;
+    :harvestedExtentAcres 598 ;
+    :harvestedExtentHa 242.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 602 ;
+    :sownExtentHa 243.6 ;
+    :usesIrrigation :MinorScheme .
+
+:Galle_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Galle_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 57.83 ;
+    :averageYieldKgPerHa 2982.0 ;
+    :forDistrict :Galle ;
+    :harvestedExtentAcres 17696 ;
+    :harvestedExtentHa 7161.3 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 17847 ;
+    :sownExtentHa 7222.4 ;
+    :usesIrrigation :Rainfed .
+
+:Gampaha_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Gampaha_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 63.55 ;
+    :averageYieldKgPerHa 3277.0 ;
+    :forDistrict :Gampaha ;
+    :harvestedExtentAcres 3478 ;
+    :harvestedExtentHa 1407.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 3484 ;
+    :sownExtentHa 1409.9 ;
+    :usesIrrigation :MajorScheme .
+
+:Gampaha_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Gampaha_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 56.37 ;
+    :averageYieldKgPerHa 2907.0 ;
+    :forDistrict :Gampaha ;
+    :harvestedExtentAcres 3692 ;
+    :harvestedExtentHa 1494.1 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 3692 ;
+    :sownExtentHa 1494.1 ;
+    :usesIrrigation :MinorScheme .
+
+:Gampaha_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Gampaha_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 65.77 ;
+    :averageYieldKgPerHa 3392.0 ;
+    :forDistrict :Gampaha ;
+    :harvestedExtentAcres 17316 ;
+    :harvestedExtentHa 7007.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 17351 ;
+    :sownExtentHa 7021.7 ;
+    :usesIrrigation :Rainfed .
+
+:Hambantota_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Hambantota_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 117.20 ;
+    :averageYieldKgPerHa 6044.0 ;
+    :forDistrict :Hambantota ;
+    :harvestedExtentAcres 72188 ;
+    :harvestedExtentHa 29213.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 72451 ;
+    :sownExtentHa 29319.9 ;
+    :usesIrrigation :MajorScheme .
+
+:Hambantota_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Hambantota_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 86.35 ;
+    :averageYieldKgPerHa 4453.0 ;
+    :forDistrict :Hambantota ;
+    :harvestedExtentAcres 14416 ;
+    :harvestedExtentHa 5833.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 14558 ;
+    :sownExtentHa 5891.4 ;
+    :usesIrrigation :MinorScheme .
+
+:Hambantota_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Hambantota_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 78.80 ;
+    :averageYieldKgPerHa 4064.0 ;
+    :forDistrict :Hambantota ;
+    :harvestedExtentAcres 2785 ;
+    :harvestedExtentHa 1127.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 2785 ;
+    :sownExtentHa 1127.0 ;
+    :usesIrrigation :Rainfed .
+
+:Harvesting a owl:Class ;
+    rdfs:label "Harvesting"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:HighYieldRecord a owl:Class ;
+    rdfs:label "HighYieldRecord"@en ;
+    rdfs:comment "District_average_of_4500_kg/ha_or_more."@en ;
+    rdfs:subClassOf :DistrictSeasonRecord ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :DistrictSeasonRecord [ a owl:Restriction ;
+                        owl:onProperty :averageYieldKgPerHa ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:minInclusive 4500.0 ] ) ] ] ) ] .
+
+:IntermediateBold a :GrainShape,
+        owl:NamedIndividual ;
+    rdfs:label "Intermediate_bold"@en .
+
+:Jaffna_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Jaffna_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 43.57 ;
+    :averageYieldKgPerHa 2247.0 ;
+    :forDistrict :Jaffna ;
+    :harvestedExtentAcres 24079 ;
+    :harvestedExtentHa 9744.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 28051 ;
+    :sownExtentHa 11351.8 ;
+    :usesIrrigation :Rainfed .
+
+:Kalutara_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kalutara_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 61.42 ;
+    :averageYieldKgPerHa 3167.0 ;
+    :forDistrict :Kalutara ;
+    :harvestedExtentAcres 147 ;
+    :harvestedExtentHa 59.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 147 ;
+    :sownExtentHa 59.5 ;
+    :usesIrrigation :MajorScheme .
+
+:Kalutara_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kalutara_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 57.96 ;
+    :averageYieldKgPerHa 2989.0 ;
+    :forDistrict :Kalutara ;
+    :harvestedExtentAcres 2426 ;
+    :harvestedExtentHa 981.8 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 2434 ;
+    :sownExtentHa 985.0 ;
+    :usesIrrigation :MinorScheme .
+
+:Kalutara_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kalutara_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 52.26 ;
+    :averageYieldKgPerHa 2695.0 ;
+    :forDistrict :Kalutara ;
+    :harvestedExtentAcres 21223 ;
+    :harvestedExtentHa 8588.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 21224 ;
+    :sownExtentHa 8589.0 ;
+    :usesIrrigation :Rainfed .
+
+:Kandy_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kandy_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 74.34 ;
+    :averageYieldKgPerHa 3834.0 ;
+    :forDistrict :Kandy ;
+    :harvestedExtentAcres 10705 ;
+    :harvestedExtentHa 4332.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10705 ;
+    :sownExtentHa 4332.2 ;
+    :usesIrrigation :MajorScheme .
+
+:Kandy_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kandy_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 63.25 ;
+    :averageYieldKgPerHa 3262.0 ;
+    :forDistrict :Kandy ;
+    :harvestedExtentAcres 10595 ;
+    :harvestedExtentHa 4287.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10596 ;
+    :sownExtentHa 4288.0 ;
+    :usesIrrigation :MinorScheme .
+
+:Kandy_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kandy_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 63.07 ;
+    :averageYieldKgPerHa 3253.0 ;
+    :forDistrict :Kandy ;
+    :harvestedExtentAcres 6379 ;
+    :harvestedExtentHa 2581.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 6381 ;
+    :sownExtentHa 2582.3 ;
+    :usesIrrigation :Rainfed .
+
+:Kegalle_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kegalle_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 73.41 ;
+    :averageYieldKgPerHa 3786.0 ;
+    :forDistrict :Kegalle ;
+    :harvestedExtentAcres 1561 ;
+    :harvestedExtentHa 631.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 1561 ;
+    :sownExtentHa 631.7 ;
+    :usesIrrigation :MinorScheme .
+
+:Kegalle_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kegalle_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 72.47 ;
+    :averageYieldKgPerHa 3737.0 ;
+    :forDistrict :Kegalle ;
+    :harvestedExtentAcres 13603 ;
+    :harvestedExtentHa 5504.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 13621 ;
+    :sownExtentHa 5512.2 ;
+    :usesIrrigation :Rainfed .
+
+:Kilinochchi_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kilinochchi_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 51.65 ;
+    :averageYieldKgPerHa 2664.0 ;
+    :forDistrict :Kilinochchi ;
+    :harvestedExtentAcres 29259 ;
+    :harvestedExtentHa 11840.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 29357 ;
+    :sownExtentHa 11880.4 ;
+    :usesIrrigation :MajorScheme .
+
+:Kilinochchi_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kilinochchi_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 51.57 ;
+    :averageYieldKgPerHa 2660.0 ;
+    :forDistrict :Kilinochchi ;
+    :harvestedExtentAcres 1050 ;
+    :harvestedExtentHa 424.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 1050 ;
+    :sownExtentHa 424.9 ;
+    :usesIrrigation :MinorScheme .
+
+:Kilinochchi_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kilinochchi_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 46.48 ;
+    :averageYieldKgPerHa 2397.0 ;
+    :forDistrict :Kilinochchi ;
+    :harvestedExtentAcres 38400 ;
+    :harvestedExtentHa 15539.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 38443 ;
+    :sownExtentHa 15557.3 ;
+    :usesIrrigation :Rainfed .
+
+:Kurunegala_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kurunegala_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 90.30 ;
+    :averageYieldKgPerHa 4657.0 ;
+    :forDistrict :Kurunegala ;
+    :harvestedExtentAcres 45286 ;
+    :harvestedExtentHa 18326.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 45363 ;
+    :sownExtentHa 18357.8 ;
+    :usesIrrigation :MajorScheme .
+
+:Kurunegala_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kurunegala_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 76.96 ;
+    :averageYieldKgPerHa 3969.0 ;
+    :forDistrict :Kurunegala ;
+    :harvestedExtentAcres 89371 ;
+    :harvestedExtentHa 36167.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 90322 ;
+    :sownExtentHa 36552.0 ;
+    :usesIrrigation :MinorScheme .
+
+:Kurunegala_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Kurunegala_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 68.65 ;
+    :averageYieldKgPerHa 3540.0 ;
+    :forDistrict :Kurunegala ;
+    :harvestedExtentAcres 66345 ;
+    :harvestedExtentHa 26848.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 66722 ;
+    :sownExtentHa 27001.4 ;
+    :usesIrrigation :Rainfed .
+
+:LandPreparation a owl:Class ;
+    rdfs:label "LandPreparation"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:Maha_2017 a :MahaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2017_Maha"@en ;
+    :cultivationYear "2017"^^xsd:string .
+
+:Maha_2018 a :MahaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2018_Maha"@en ;
+    :cultivationYear "2018"^^xsd:string .
+
+:Maha_2019 a :MahaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2019_Maha"@en ;
+    :cultivationYear "2019"^^xsd:string .
+
+:Maha_2023_2024 a :MahaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2023/2024_Maha"@en ;
+    :cultivationYear "2023/2024"^^xsd:string .
+
+:Mannar_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mannar_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 103.09 ;
+    :averageYieldKgPerHa 5316.0 ;
+    :forDistrict :Mannar ;
+    :harvestedExtentAcres 35058 ;
+    :harvestedExtentHa 14187.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 35234 ;
+    :sownExtentHa 14258.7 ;
+    :usesIrrigation :MajorScheme .
+
+:Mannar_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mannar_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 70.35 ;
+    :averageYieldKgPerHa 3628.0 ;
+    :forDistrict :Mannar ;
+    :harvestedExtentAcres 15280 ;
+    :harvestedExtentHa 6183.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 15689 ;
+    :sownExtentHa 6349.1 ;
+    :usesIrrigation :MinorScheme .
+
+:Mannar_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mannar_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 69.22 ;
+    :averageYieldKgPerHa 3570.0 ;
+    :forDistrict :Mannar ;
+    :harvestedExtentAcres 1131 ;
+    :harvestedExtentHa 457.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 1229 ;
+    :sownExtentHa 497.4 ;
+    :usesIrrigation :Rainfed .
+
+:Matale_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matale_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 90.16 ;
+    :averageYieldKgPerHa 4650.0 ;
+    :forDistrict :Matale ;
+    :harvestedExtentAcres 18413 ;
+    :harvestedExtentHa 7451.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 18416 ;
+    :sownExtentHa 7452.7 ;
+    :usesIrrigation :MajorScheme .
+
+:Matale_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matale_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 84.89 ;
+    :averageYieldKgPerHa 4378.0 ;
+    :forDistrict :Matale ;
+    :harvestedExtentAcres 15209 ;
+    :harvestedExtentHa 6154.9 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 15226 ;
+    :sownExtentHa 6161.7 ;
+    :usesIrrigation :MinorScheme .
+
+:Matale_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matale_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 86.24 ;
+    :averageYieldKgPerHa 4447.0 ;
+    :forDistrict :Matale ;
+    :harvestedExtentAcres 10311 ;
+    :harvestedExtentHa 4172.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10313 ;
+    :sownExtentHa 4173.5 ;
+    :usesIrrigation :Rainfed .
+
+:Matara_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matara_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 79.76 ;
+    :averageYieldKgPerHa 4113.0 ;
+    :forDistrict :Matara ;
+    :harvestedExtentAcres 7221 ;
+    :harvestedExtentHa 2922.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 7221 ;
+    :sownExtentHa 2922.2 ;
+    :usesIrrigation :MajorScheme .
+
+:Matara_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matara_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 66.47 ;
+    :averageYieldKgPerHa 3428.0 ;
+    :forDistrict :Matara ;
+    :harvestedExtentAcres 7793 ;
+    :harvestedExtentHa 3153.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 7799 ;
+    :sownExtentHa 3156.1 ;
+    :usesIrrigation :MinorScheme .
+
+:Matara_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Matara_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 60.54 ;
+    :averageYieldKgPerHa 3122.0 ;
+    :forDistrict :Matara ;
+    :harvestedExtentAcres 11695 ;
+    :harvestedExtentHa 4732.8 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 11696 ;
+    :sownExtentHa 4733.2 ;
+    :usesIrrigation :Rainfed .
+
+:Monaragala_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Monaragala_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 103.30 ;
+    :averageYieldKgPerHa 5327.0 ;
+    :forDistrict :Monaragala ;
+    :harvestedExtentAcres 22823 ;
+    :harvestedExtentHa 9236.1 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 22823 ;
+    :sownExtentHa 9236.1 ;
+    :usesIrrigation :MajorScheme .
+
+:Monaragala_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Monaragala_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 83.38 ;
+    :averageYieldKgPerHa 4300.0 ;
+    :forDistrict :Monaragala ;
+    :harvestedExtentAcres 28060 ;
+    :harvestedExtentHa 11355.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 28060 ;
+    :sownExtentHa 11355.5 ;
+    :usesIrrigation :MinorScheme .
+
+:Monaragala_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Monaragala_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 64.03 ;
+    :averageYieldKgPerHa 3302.0 ;
+    :forDistrict :Monaragala ;
+    :harvestedExtentAcres 37675 ;
+    :harvestedExtentHa 15246.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 37675 ;
+    :sownExtentHa 15246.5 ;
+    :usesIrrigation :Rainfed .
+
+:Mullaitivu_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mullaitivu_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 68.73 ;
+    :averageYieldKgPerHa 3544.0 ;
+    :forDistrict :Mullaitivu ;
+    :harvestedExtentAcres 18612 ;
+    :harvestedExtentHa 7532.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 22211 ;
+    :sownExtentHa 8988.5 ;
+    :usesIrrigation :MajorScheme .
+
+:Mullaitivu_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mullaitivu_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 61.30 ;
+    :averageYieldKgPerHa 3161.0 ;
+    :forDistrict :Mullaitivu ;
+    :harvestedExtentAcres 11560 ;
+    :harvestedExtentHa 4678.2 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 13504 ;
+    :sownExtentHa 5464.9 ;
+    :usesIrrigation :MinorScheme .
+
+:Mullaitivu_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Mullaitivu_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 44.93 ;
+    :averageYieldKgPerHa 2317.0 ;
+    :forDistrict :Mullaitivu ;
+    :harvestedExtentAcres 23244 ;
+    :harvestedExtentHa 9406.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 27637 ;
+    :sownExtentHa 11184.3 ;
+    :usesIrrigation :Rainfed .
+
+:NuwaraEliya_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Nuwara_Eliya_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 63.80 ;
+    :averageYieldKgPerHa 3290.0 ;
+    :forDistrict :NuwaraEliya ;
+    :harvestedExtentAcres 1668 ;
+    :harvestedExtentHa 675.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 1691 ;
+    :sownExtentHa 684.3 ;
+    :usesIrrigation :MajorScheme .
+
+:NuwaraEliya_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Nuwara_Eliya_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 61.55 ;
+    :averageYieldKgPerHa 3174.0 ;
+    :forDistrict :NuwaraEliya ;
+    :harvestedExtentAcres 9072 ;
+    :harvestedExtentHa 3671.3 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 9092 ;
+    :sownExtentHa 3679.4 ;
+    :usesIrrigation :MinorScheme .
+
+:NuwaraEliya_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Nuwara_Eliya_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 31.72 ;
+    :averageYieldKgPerHa 1636.0 ;
+    :forDistrict :NuwaraEliya ;
+    :harvestedExtentAcres 26 ;
+    :harvestedExtentHa 10.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 26 ;
+    :sownExtentHa 10.5 ;
+    :usesIrrigation :Rainfed .
+
+:PestControl a owl:Class ;
+    rdfs:label "PestControl"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:Polonnaruwa_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 93.70 ;
+    :averageYieldKgPerHa 4832.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 146508 ;
+    :harvestedExtentHa 59289.7 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 146782 ;
+    :sownExtentHa 59400.6 ;
+    :usesIrrigation :MajorScheme .
+
+:Polonnaruwa_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 92.56 ;
+    :averageYieldKgPerHa 4773.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 18338 ;
+    :harvestedExtentHa 7421.1 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 19402 ;
+    :sownExtentHa 7851.7 ;
+    :usesIrrigation :MinorScheme .
+
+:Polonnaruwa_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 79.49 ;
+    :averageYieldKgPerHa 4099.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 7223 ;
+    :harvestedExtentHa 2923.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 7223 ;
+    :sownExtentHa 2923.0 ;
+    :usesIrrigation :Rainfed .
+
+:Polonnaruwa_Yala_2023_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2023_Yala_major"@en ;
+    :averageYieldBuPerAcre 96.70 ;
+    :averageYieldKgPerHa 4987.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 143685 ;
+    :harvestedExtentHa 58147.3 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 143689 ;
+    :sownExtentHa 58148.9 ;
+    :usesIrrigation :MajorScheme .
+
+:Polonnaruwa_Yala_2023_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2023_Yala_minor"@en ;
+    :averageYieldBuPerAcre 85.74 ;
+    :averageYieldKgPerHa 4422.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 19302 ;
+    :harvestedExtentHa 7811.2 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 19403 ;
+    :sownExtentHa 7852.1 ;
+    :usesIrrigation :MinorScheme .
+
+:Polonnaruwa_Yala_2023_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa_2023_Yala_rainfed"@en ;
+    :averageYieldBuPerAcre 71.49 ;
+    :averageYieldKgPerHa 3687.0 ;
+    :forDistrict :Polonnaruwa ;
+    :harvestedExtentAcres 78 ;
+    :harvestedExtentHa 31.6 ;
+    :hasSource :DCS_Yala_2023 ;
+    :inSeason :Yala_2023 ;
+    :sownExtentAcres 78 ;
+    :sownExtentHa 31.6 ;
+    :usesIrrigation :Rainfed .
+
+:Puttalam_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Puttalam_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 87.54 ;
+    :averageYieldKgPerHa 4515.0 ;
+    :forDistrict :Puttalam ;
+    :harvestedExtentAcres 20013 ;
+    :harvestedExtentHa 8099.0 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 20189 ;
+    :sownExtentHa 8170.2 ;
+    :usesIrrigation :MajorScheme .
+
+:Puttalam_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Puttalam_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 70.18 ;
+    :averageYieldKgPerHa 3619.0 ;
+    :forDistrict :Puttalam ;
+    :harvestedExtentAcres 24477 ;
+    :harvestedExtentHa 9905.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 25050 ;
+    :sownExtentHa 10137.4 ;
+    :usesIrrigation :MinorScheme .
+
+:Puttalam_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Puttalam_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 67.66 ;
+    :averageYieldKgPerHa 3489.0 ;
+    :forDistrict :Puttalam ;
+    :harvestedExtentAcres 4492 ;
+    :harvestedExtentHa 1817.8 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 4650 ;
+    :sownExtentHa 1881.8 ;
+    :usesIrrigation :Rainfed .
+
+:Ratnapura_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ratnapura_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 127.86 ;
+    :averageYieldKgPerHa 6594.0 ;
+    :forDistrict :Ratnapura ;
+    :harvestedExtentAcres 11007 ;
+    :harvestedExtentHa 4454.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 11007 ;
+    :sownExtentHa 4454.4 ;
+    :usesIrrigation :MajorScheme .
+
+:Ratnapura_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ratnapura_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 60.58 ;
+    :averageYieldKgPerHa 3124.0 ;
+    :forDistrict :Ratnapura ;
+    :harvestedExtentAcres 13214 ;
+    :harvestedExtentHa 5347.5 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 13214 ;
+    :sownExtentHa 5347.5 ;
+    :usesIrrigation :MinorScheme .
+
+:Ratnapura_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Ratnapura_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 61.42 ;
+    :averageYieldKgPerHa 3167.0 ;
+    :forDistrict :Ratnapura ;
+    :harvestedExtentAcres 5442 ;
+    :harvestedExtentHa 2202.3 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 5442 ;
+    :sownExtentHa 2202.3 ;
+    :usesIrrigation :Rainfed .
+
+:Short a :GrainShape,
+        owl:NamedIndividual ;
+    rdfs:label "Short"@en .
+
+:Trincomalee_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Trincomalee_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 83.20 ;
+    :averageYieldKgPerHa 4291.0 ;
+    :forDistrict :Trincomalee ;
+    :harvestedExtentAcres 60989 ;
+    :harvestedExtentHa 24681.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 60989 ;
+    :sownExtentHa 24681.4 ;
+    :usesIrrigation :MajorScheme .
+
+:Trincomalee_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Trincomalee_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 77.24 ;
+    :averageYieldKgPerHa 3983.0 ;
+    :forDistrict :Trincomalee ;
+    :harvestedExtentAcres 24392 ;
+    :harvestedExtentHa 9871.1 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 24392 ;
+    :sownExtentHa 9871.1 ;
+    :usesIrrigation :MinorScheme .
+
+:Trincomalee_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Trincomalee_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 61.27 ;
+    :averageYieldKgPerHa 3160.0 ;
+    :forDistrict :Trincomalee ;
+    :harvestedExtentAcres 34018 ;
+    :harvestedExtentHa 13766.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 34018 ;
+    :sownExtentHa 13766.6 ;
+    :usesIrrigation :Rainfed .
+
+:Vavuniya_Maha_2024_2025_Major a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Vavuniya_2024/2025_Maha_major"@en ;
+    :averageYieldBuPerAcre 60.65 ;
+    :averageYieldKgPerHa 3128.0 ;
+    :forDistrict :Vavuniya ;
+    :harvestedExtentAcres 11348 ;
+    :harvestedExtentHa 4592.4 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 11747 ;
+    :sownExtentHa 4753.8 ;
+    :usesIrrigation :MajorScheme .
+
+:Vavuniya_Maha_2024_2025_Minor a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Vavuniya_2024/2025_Maha_minor"@en ;
+    :averageYieldBuPerAcre 71.31 ;
+    :averageYieldKgPerHa 3678.0 ;
+    :forDistrict :Vavuniya ;
+    :harvestedExtentAcres 34233 ;
+    :harvestedExtentHa 13853.6 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 35358 ;
+    :sownExtentHa 14308.9 ;
+    :usesIrrigation :MinorScheme .
+
+:Vavuniya_Maha_2024_2025_Rainfed a :IrrigationRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Vavuniya_2024/2025_Maha_rainfed"@en ;
+    :averageYieldBuPerAcre 77.87 ;
+    :averageYieldKgPerHa 4016.0 ;
+    :forDistrict :Vavuniya ;
+    :harvestedExtentAcres 10205 ;
+    :harvestedExtentHa 4129.8 ;
+    :hasSource :DCS_Maha_2024_25 ;
+    :inSeason :Maha_2024_2025 ;
+    :sownExtentAcres 10396 ;
+    :sownExtentHa 4207.1 ;
+    :usesIrrigation :Rainfed .
+
+:WeedControl a owl:Class ;
+    rdfs:label "WeedControl"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:WhitePericarp a :PericarpColour,
+        owl:NamedIndividual ;
+    rdfs:label "White_pericarp"@en .
+
+:Yala_2017 a :YalaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2017_Yala"@en ;
+    :cultivationYear "2017"^^xsd:string .
+
+:Yala_2018 a :YalaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2018_Yala"@en ;
+    :cultivationYear "2018"^^xsd:string .
+
+:Yala_2019 a :YalaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2019_Yala"@en ;
+    :cultivationYear "2019"^^xsd:string .
+
+:Yala_2025 a :YalaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2025_Yala"@en ;
+    :cultivationYear "2025"^^xsd:string .
+
+:forDistrict a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for_district"@en ;
+    rdfs:range :District .
+
+:hasDominantIrrigation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has_dominant_irrigation"@en ;
+    rdfs:domain :DistrictSeasonRecord ;
+    rdfs:range :IrrigationSystem .
+
+:hasIrrigationRecord a owl:ObjectProperty ;
+    rdfs:label "has_irrigation_record"@en ;
+    rdfs:domain :DistrictSeasonRecord ;
+    rdfs:range :IrrigationRecord .
+
+:hasRecord a owl:ObjectProperty ;
+    rdfs:label "has_record"@en ;
+    owl:inverseOf :forDistrict .
+
+:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located_in"@en ;
+    rdfs:domain :AdministrativeArea ;
+    rdfs:range :AdministrativeArea .
+
+:productionMt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "production_(metric_tons)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:subClassOf :AdministrativeArea .
+
+:DCS_PocketBook_2026 a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "DCS_Pocket_Book_2026"@en ;
+    :sourceURL "https://www.statistics.gov.lk/Publication/PocketBook2026"^^xsd:anyURI .
+
+:LongMedium a :GrainShape,
+        owl:NamedIndividual ;
+    rdfs:label "Long_medium"@en .
+
+:MajorIrrigationScheme a owl:Class ;
+    rdfs:label "MajorIrrigationScheme"@en ;
+    rdfs:subClassOf :IrrigationSystem .
+
+:MinorIrrigationScheme a owl:Class ;
+    rdfs:label "MinorIrrigationScheme"@en ;
+    rdfs:subClassOf :IrrigationSystem .
+
+:RainfedSystem a owl:Class ;
+    rdfs:label "RainfedSystem"@en ;
+    rdfs:subClassOf :IrrigationSystem .
+
+:Sowing a owl:Class ;
+    rdfs:label "Sowing"@en ;
+    rdfs:subClassOf :FarmingActivity .
+
+:averageYieldKgPerHa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "average_yield_(kg_per_net_ha)"@en ;
+    rdfs:domain :PaddyStatisticRecord ;
+    rdfs:range xsd:decimal .
+
+:DOA_Distribution a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "Department_of_Agriculture_rice_varietal_distribution"@en ;
+    :sourceURL "https://doa.gov.lk/?p=26624"^^xsd:anyURI .
+
+:Jaffna a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Jaffna"@en ;
+    :locatedIn :NorthernProvince .
+
+:NorthCentralProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "North_Central_Province"@en ;
+    :locatedIn :SriLanka .
+
+:NorthWesternProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "North_Western_Province"@en ;
+    :locatedIn :SriLanka .
+
+:RedPericarp a :PericarpColour,
+        owl:NamedIndividual ;
+    rdfs:label "Red_pericarp"@en .
+
+:SabaragamuwaProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Sabaragamuwa_Province"@en ;
+    :locatedIn :SriLanka .
+
+:UvaProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Uva_Province"@en ;
+    :locatedIn :SriLanka .
+
+:CentralProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Central_Province"@en ;
+    :locatedIn :SriLanka .
+
+:EasternProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Eastern_Province"@en ;
+    :locatedIn :SriLanka .
+
+:Farmer a owl:Class ;
+    rdfs:label "Farmer"@en ;
+    rdfs:comment "For_future_farmer-level_data;_DCS_district_tables_hold_none."@en .
+
+:Galle a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Galle"@en ;
+    :locatedIn :SouthernProvince .
+
+:Kegalle a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Kegalle"@en ;
+    :locatedIn :SabaragamuwaProvince .
+
+:PericarpColour a owl:Class ;
+    rdfs:label "PericarpColour"@en .
+
+:SouthernProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Southern_Province"@en ;
+    :locatedIn :SriLanka .
+
+:WesternProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Western_Province"@en ;
+    :locatedIn :SriLanka .
+
+:Badulla a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Badulla"@en ;
+    :locatedIn :UvaProvince .
+
+:Batticaloa a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Batticaloa"@en ;
+    :locatedIn :EasternProvince .
+
+:Colombo a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Colombo"@en ;
+    :locatedIn :WesternProvince .
+
+:CultivationSeason a owl:Class ;
+    rdfs:label "CultivationSeason"@en ;
+    rdfs:comment "One_season_of_one_cultivation_year,_e.g._2024/2025_Maha."@en .
+
+:DOA_RRDI a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "Department_of_Agriculture_RRDI_rice_variety_pages"@en ;
+    :sourceURL "https://doa.gov.lk/rrdi_rice_varities"^^xsd:anyURI .
+
+:Gampaha a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Gampaha"@en ;
+    :locatedIn :WesternProvince .
+
+:GrainShape a owl:Class ;
+    rdfs:label "GrainShape"@en .
+
+:Kalutara a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Kalutara"@en ;
+    :locatedIn :WesternProvince .
+
+:Kandy a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Kandy"@en ;
+    :locatedIn :CentralProvince .
+
+:Kilinochchi a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Kilinochchi"@en ;
+    :locatedIn :NorthernProvince .
+
+:Mannar a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Mannar"@en ;
+    :locatedIn :NorthernProvince .
+
+:Matale a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Matale"@en ;
+    :locatedIn :CentralProvince .
+
+:Matara a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Matara"@en ;
+    :locatedIn :SouthernProvince .
+
+:Monaragala a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Monaragala"@en ;
+    :locatedIn :UvaProvince .
+
+:Mullaitivu a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Mullaitivu"@en ;
+    :locatedIn :NorthernProvince .
+
+:NuwaraEliya a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Nuwara_Eliya"@en ;
+    :locatedIn :CentralProvince .
+
+:Puttalam a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Puttalam"@en ;
+    :locatedIn :NorthWesternProvince .
+
+:Ratnapura a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Ratnapura"@en ;
+    :locatedIn :SabaragamuwaProvince .
+
+:Trincomalee a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Trincomalee"@en ;
+    :locatedIn :EasternProvince .
+
+:Vavuniya a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Vavuniya"@en ;
+    :locatedIn :NorthernProvince .
+
+:AdministrativeArea a owl:Class ;
+    rdfs:label "AdministrativeArea"@en .
+
+:Ampara a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Ampara"@en ;
+    :locatedIn :EasternProvince .
+
+:DCS_Yala_2021 a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "DCS_Paddy_Statistics_2021_Yala_Season"@en ;
+    :sourceURL "https://www.statistics.gov.lk/Resource/en/Agriculture/paddystatistics/PaddyStatsPages/2021yala.pdf"^^xsd:anyURI .
+
+:Hambantota a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Hambantota"@en ;
+    :locatedIn :SouthernProvince .
+
+:IrrigationSystem a owl:Class ;
+    rdfs:label "IrrigationSystem"@en .
+
+:MahaSeason a owl:Class ;
+    rdfs:label "MahaSeason"@en ;
+    rdfs:comment "Main_season,_north-east_monsoon,_September_to_March."@en ;
+    rdfs:subClassOf :CultivationSeason .
+
+:NorthernProvince a :Province,
+        owl:NamedIndividual ;
+    rdfs:label "Northern_Province"@en ;
+    :locatedIn :SriLanka .
+
+:YalaSeason a owl:Class ;
+    rdfs:label "YalaSeason"@en ;
+    rdfs:comment "Second_season,_April_to_end_of_August."@en ;
+    rdfs:subClassOf :CultivationSeason .
+
+:Kurunegala a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Kurunegala"@en ;
+    :locatedIn :NorthWesternProvince .
+
+:FarmingActivity a owl:Class ;
+    rdfs:label "FarmingActivity"@en .
+
+:Anuradhapura a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Anuradhapura"@en ;
+    :locatedIn :NorthCentralProvince .
+
+:DCS_Yala_2023 a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "DCS_Paddy_Statistics_2023_Yala_Season"@en ;
+    :sourceURL "https://www.statistics.gov.lk/Resource/en/Agriculture/paddystatistics/PaddyStatsPages/2023yala.pdf"^^xsd:anyURI .
+
+:Polonnaruwa a :District,
+        owl:NamedIndividual ;
+    rdfs:label "Polonnaruwa"@en ;
+    :locatedIn :NorthCentralProvince .
+
+:SriLanka a :Country,
+        owl:NamedIndividual ;
+    rdfs:label "Sri_Lanka"@en .
+
+:Yala_2023 a :YalaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2023_Yala"@en ;
+    :cultivationYear "2023"^^xsd:string .
+
+:DataSource a owl:Class ;
+    rdfs:label "DataSource"@en .
+
+:Province a owl:Class ;
+    rdfs:label "Province"@en ;
+    rdfs:subClassOf :AdministrativeArea .
+
+:NationalSeasonRecord a owl:Class ;
+    rdfs:label "NationalSeasonRecord"@en ;
+    rdfs:subClassOf :PaddyStatisticRecord .
+
+:PaddyVariety a owl:Class ;
+    rdfs:label "PaddyVariety"@en .
+
+:PaddyStatisticRecord a owl:Class ;
+    rdfs:label "PaddyStatisticRecord"@en .
+
+:District a owl:Class ;
+    rdfs:label "District"@en ;
+    rdfs:subClassOf :AdministrativeArea .
+
+:MinorScheme a :MinorIrrigationScheme,
+        owl:NamedIndividual ;
+    rdfs:label "Minor_irrigation_schemes"@en .
+
+:MajorScheme a :MajorIrrigationScheme,
+        owl:NamedIndividual ;
+    rdfs:label "Major_irrigation_schemes"@en .
+
+:DistrictSeasonRecord a owl:Class ;
+    rdfs:label "DistrictSeasonRecord"@en ;
+    rdfs:subClassOf :PaddyStatisticRecord .
+
+:Rainfed a :RainfedSystem,
+        owl:NamedIndividual ;
+    rdfs:label "Rainfed_cultivation"@en .
+
+:IrrigationRecord a owl:Class ;
+    rdfs:label "IrrigationRecord"@en ;
+    rdfs:comment "Figures_for_one_irrigation_system_within_one_district_and_season."@en ;
+    rdfs:subClassOf :PaddyStatisticRecord .
+
+:DCS_Maha_2024_25 a :DataSource,
+        owl:NamedIndividual ;
+    rdfs:label "DCS_Paddy_Statistics_2024/2025_Maha_(imperial_units)"@en ;
+    :sourceURL "https://www.statistics.gov.lk/Resource/en/Agriculture/paddystatistics/PaddyStatsPages/2024_2025Maha_Imperial.pdf"^^xsd:anyURI .
+
+:Maha_2024_2025 a :MahaSeason,
+        owl:NamedIndividual ;
+    rdfs:label "2024/2025_Maha"@en ;
+    :cultivationYear "2024/2025"^^xsd:string .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :DistrictSeasonRecord :IrrigationRecord :NationalSeasonRecord ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :WesternProvince :CentralProvince :SouthernProvince :NorthernProvince :EasternProvince :NorthWesternProvince :NorthCentralProvince :UvaProvince :SabaragamuwaProvince ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :MajorScheme :MinorScheme :Rainfed ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :Country :Province :District ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :MajorIrrigationScheme :MinorIrrigationScheme :RainfedSystem ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :MahaSeason :YalaSeason ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :Colombo :Gampaha :Kalutara :Kandy :Matale :NuwaraEliya :Galle :Matara :Hambantota :Jaffna :Kilinochchi :Mannar :Vavuniya :Mullaitivu :Batticaloa :Ampara :Trincomalee :Kurunegala :Puttalam :Anuradhapura :Polonnaruwa :Badulla :Monaragala :Ratnapura :Kegalle ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :AdministrativeArea :CultivationSeason :IrrigationSystem :PaddyStatisticRecord :PaddyVariety :GrainShape :PericarpColour :FarmingActivity :Farmer :DataSource ) .
+
+#################################################################
+# Class_restrictions
+#################################################################
+
+:PaddyStatisticRecord rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :inSeason ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :CultivationSeason ] ,
+        [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom :DataSource ] ,
+        [ a owl:Restriction ; owl:onProperty :averageYieldKgPerHa ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] .
+
+:DistrictSeasonRecord rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :forDistrict ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :District ] ,
+        [ a owl:Restriction ; owl:onProperty :hasDominantIrrigation ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :IrrigationSystem ] ,
+        [ a owl:Restriction ; owl:onProperty :hasIrrigationRecord ; owl:someValuesFrom :IrrigationRecord ] ,
+        [ a owl:Restriction ; owl:onProperty :hasIrrigationRecord ; owl:maxQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass :IrrigationRecord ] ,
+        [ a owl:Restriction ; owl:onProperty :hasIrrigationRecord ; owl:allValuesFrom :IrrigationRecord ] ,
+        [ a owl:Restriction ; owl:onProperty :productionMt ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty :sownExtentHa ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] .
+
+:IrrigationRecord rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :forDistrict ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :District ] ,
+        [ a owl:Restriction ; owl:onProperty :usesIrrigation ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :IrrigationSystem ] ,
+        [ a owl:Restriction ; owl:onProperty :isIrrigationRecordOf ; owl:someValuesFrom :DistrictSeasonRecord ] ,
+        [ a owl:Restriction ; owl:onProperty :sownExtentHa ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] .
+
+:NationalSeasonRecord rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :productionMt ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] .
+
+:District rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :locatedIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Province ] .
+
+:Province rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :locatedIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Country ] .
+
+:Country rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :contains ; owl:someValuesFrom :Province ] .
+
+:CultivationSeason rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :cultivationYear ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] .
+
+:PaddyVariety rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom :DataSource ] ,
+        [ a owl:Restriction ; owl:onProperty :hasGrainShape ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :GrainShape ] ,
+        [ a owl:Restriction ; owl:onProperty :hasPericarpColour ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :PericarpColour ] ,
+        [ a owl:Restriction ; owl:onProperty :widelyCultivatedIn ; owl:allValuesFrom :District ] .
+
+:DataSource rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :sourceURL ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:anyURI ] .
+
+:Farmer rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty :farmsIn ; owl:someValuesFrom :District ] ,
+        [ a owl:Restriction ; owl:onProperty :cultivatesVariety ; owl:allValuesFrom :PaddyVariety ] ,
+        [ a owl:Restriction ; owl:onProperty :performsActivity ; owl:allValuesFrom :FarmingActivity ] .
+
+:AdministrativeArea owl:equivalentClass [ a owl:Class ; owl:unionOf ( :Country :Province :District ) ] .
+
+:CultivationSeason owl:equivalentClass [ a owl:Class ; owl:unionOf ( :MahaSeason :YalaSeason ) ] .
+
+:IrrigationSystem owl:equivalentClass [ a owl:Class ; owl:unionOf ( :MajorIrrigationScheme :MinorIrrigationScheme :RainfedSystem ) ] .
+
+:GrainShape owl:equivalentClass [ a owl:Class ; owl:oneOf ( :Short :IntermediateBold :LongMedium ) ] .
+
+:PericarpColour owl:equivalentClass [ a owl:Class ; owl:oneOf ( :RedPericarp :WhitePericarp ) ] .
+
