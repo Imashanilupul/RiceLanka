@@ -1,0 +1,33 @@
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "@/pages/Dashboard";
+
+function Placeholder({ title }) {
+  return (
+    <div className="rounded-2xl border bg-white p-10">
+      <h1 className="text-2xl font-bold text-slate-800">{title}</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        This section is coming soon.
+      </p>
+    </div>
+  );
+}
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/analytics" element={<Placeholder title="Analytics" />} />
+      <Route path="/districts" element={<Placeholder title="Districts" />} />
+      <Route path="/varieties" element={<Placeholder title="Rice Varieties" />} />
+      <Route path="/irrigation" element={<Placeholder title="Irrigation" />} />
+      <Route
+        path="/knowledge-graph"
+        element={<Placeholder title="Knowledge Graph" />}
+      />
+      <Route
+        path="/semantic-search"
+        element={<Placeholder title="Semantic Search" />}
+      />
+    </Routes>
+  );
+}
