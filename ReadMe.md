@@ -1,1 +1,314 @@
-RiceLanka Ontological Information System
+# RiceLanka
+
+**RiceLanka** is an ontological information system for Sri Lankan paddy cultivation. It combines a formal RDF/OWL ontology, an Apache Jena Fuseki SPARQL endpoint, a FastAPI backend, and a React dashboard to make national and district-level paddy statistics explorable through a knowledge graph.
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Ontology Overview](#ontology-overview)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [1. Fuseki (Ontology Store)](#1-fuseki-ontology-store)
+  - [2. Backend](#2-backend)
+  - [3. Frontend](#3-frontend)
+- [Environment Variables](#environment-variables)
+- [API Reference](#api-reference)
+- [Frontend Routes and Scripts](#frontend-routes-and-scripts)
+- [Testing](#testing)
+- [Data Sources](#data-sources)
+- [Roadmap](#roadmap)
+
+---
+
+## Features
+
+- **Dashboard overview** — latest national season summary: total production (MT), average yield (kg/ha), harvested extent (ha), and sown extent (ha).
+- **National production trends** — historical production across recorded Maha/Yala seasons shown as an area chart.
+- **Top production districts** — districts ranked by paddy production (horizontal bar chart).
+- **District yield ranking** — districts ranked by average yield per hectare (table).
+- **Semantic data layer** — all figures are read from the `PaddyCultivationLK` ontology via SPARQL rather than a relational database.
+- **Health endpoints** — root and `/api/health` endpoints for quick connectivity checks.
+- **Planned modules** — Analytics, Districts, Rice Varieties, Irrigation, Knowledge Graph, and Semantic Search pages (currently placeholder routes).
+
+---
+
+## Project Structure
+
+```
+RiceLanka/
+├── Ontology/
+│   ├── PaddyCultivationLK.ttl      # Main RDF/OWL ontology (Turtle)
+│   └── tankcascade.properties      # Protégé/JDBC connection file (no credentials)
+├── Backend/
+│   ├── app/
+│   │   ├── main.py                 # FastAPI app, CORS, health/root routes
+│   │   ├── config.py               # Environment settings loader
+│   │   ├── routes/dashboard.py     # /api/dashboard endpoints
+│   │   ├── services/
+│   │   │   ├── fuseki_service.py   # SPARQL SELECT execution via httpx
+│   │   │   └── dashboard_service.py# SPARQL queries + response shaping
+│   │   └── schemas/dashboard.py    # Pydantic response models
+│   ├── main.py                     # Placeholder entry point (not the API)
+│   ├── pyproject.toml              # Dependencies (uv)
+│   ├── uv.lock
+│   ├── .env.example
+│   └── README.md
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                 # Layout shell (Sidebar + Navbar + routes)
+│   │   ├── main.jsx                # React entry point + BrowserRouter
+│   │   ├── routes/AppRoutes.jsx    # Route definitions
+│   │   ├── Pages/Dashboard.jsx     # Dashboard page (charts/tables)
+│   │   ├── Components/             # Sidebar, Navbar, SummaryCard, ui/*
+│   │   ├── Services/               # Axios API client + dashboard service
+│   │   └── lib/utils.js
+│   ├── package.json
+│   ├── vite.config.js              # Vite + React + Tailwind + "@" alias
+│   ├── components.json             # shadcn/ui configuration
+│   └── .env.example
+├── Docs/
+│   └── PaddyCultivationLK_Data_Sources.md
+├── tests/
+│   └── test_fuseki.py              # Fuseki connection and dataset tests
+├── apache-jena-6.4.0/              # Local Jena/Fuseki distribution (gitignored)
+├── .github/
+└── ReadMe.md
+```
+
+---
+
+## Ontology Overview
+
+The knowledge graph is defined in `Ontology/PaddyCultivationLK.ttl` (Turtle).
+
+- **Base namespace:** `http://example.org/paddycultivationlk#` (prefix `:`)
+- **Size:** ~2,200 lines; 32 OWL classes, 32 properties (object + datatype), and individuals for districts, seasons, records, irrigation schemes, varieties, data sources, and farming activities.
+- **Key classes:**
+  - Records: `PaddyStatisticRecord`, `DistrictSeasonRecord`, `NationalSeasonRecord`, `IrrigationRecord`
+  - Geographic: `Country`, `Province`, `District`, `AdministrativeArea`
+  - Cultivation: `CultivationSeason`, `MahaSeason`, `YalaSeason`, `PaddyVariety`, `FarmingActivity` (`LandPreparation`, `Sowing`, `Harvesting`, `FertilizerApplication`, `PestControl`, `WeedControl`), `Farmer`
+  - Irrigation: `IrrigationSystem`, `MajorIrrigationScheme`, `MinorIrrigationScheme`, `RainfedSystem`
+  - Descriptors: `GrainShape`, `PericarpColour`, `DataSource`
+  - Inferred/derived: `HighYieldDistrict`, `HighYieldRecord`, `LowYieldRecord`, `MajorProductionRecord`, `RainfedDominantRecord`
+- **Coverage:** 27 district-season records, 10 national-season records, 25 districts, and 5 paddy varieties (`At 362`, `Bg 252`, `Bg 300`, `Bg 350`, `Bg 352`). Seasons include Maha and Yala across multiple years (e.g. `Yala_2023`, `Maha_2024_2025`).
+- **Units:** District metric values are converted from DCS imperial tables (`1 acre = 0.40468564 ha`, `1 bushel of paddy = 20.87 kg`). Records carry both imperial and metric fields.
+- **Version:** `1.0 (2026-12-29)`.
+
+Example SPARQL query (latest national records):
+
+```sparql
+PREFIX : <http://example.org/paddycultivationlk#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?season ?seasonLabel ?productionMt ?averageYieldKgPerHa
+WHERE {
+  ?record a :NationalSeasonRecord ;
+          :inSeason ?season ;
+          :productionMt ?productionMt .
+  OPTIONAL { ?season rdfs:label ?seasonLabel . }
+  OPTIONAL { ?record :averageYieldKgPerHa ?averageYieldKgPerHa . }
+}
+ORDER BY DESC(?season)
+```
+
+Full source attribution is in [Docs/PaddyCultivationLK_Data_Sources.md](Docs/PaddyCultivationLK_Data_Sources.md) (Department of Census and Statistics paddy statistics; Department of Agriculture / RRDI variety pages).
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Ontology | RDF / OWL / Turtle, SPARQL 1.1 |
+| Graph store | Apache Jena Fuseki 6.4.0 (Jena TDB/TDB2 or in-memory dataset) |
+| Backend | Python 3.11, FastAPI, Pydantic, httpx, python-dotenv, pytest, `uv` |
+| Frontend | React 19, Vite 8, Tailwind CSS v4, shadcn/ui (base-vega), React Router 7, Recharts, Axios, lucide-react |
+| Tooling | ESLint, npm, uv |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Python 3.11+** and [uv](https://docs.astral.sh/uv/) (a `.venv` + `uv.lock` are used)
+- **Node.js 20+** and npm
+- **Java 17+** (to run Fuseki) — or access to an existing Fuseki instance
+- **Apache Jena Fuseki 6.4.0** — place the distribution under `apache-jena-6.4.0/` (gitignored) or use your own installation
+
+### 1. Fuseki (Ontology Store)
+
+1. Start Fuseki, e.g. from the bundled distribution:
+
+   ```bash
+   apache-jena-6.4.0/apache-jena-fuseki-6.4.0/fuseki-server
+   # Windows: apache-jena-6.4.0\apache-jena-fuseki-6.4.0\fuseki-server.bat
+   ```
+
+   By default the server listens on `http://localhost:3030`.
+
+2. Create a dataset (for example `paddycultivation`) and upload `Ontology/PaddyCultivationLK.ttl` through the Fuseki web UI (`http://localhost:3030`) or via the command line. With TDB2:
+
+   ```bash
+   apache-jena-6.4.0/apache-jena-6.4.0/bin/tdb2.tdbloader \
+     --loc apache-jena-6.4.0/apache-jena-fuseki-6.4.0/run/databases/paddycultivation \
+     Ontology/PaddyCultivationLK.ttl
+   ```
+
+3. Confirm the dataset is reachable at `http://localhost:3030/paddycultivation/query`.
+
+> Keep the dataset name consistent with `FUSEKI_DATASET` and the query URL in `Backend/.env`.
+
+### 2. Backend
+
+```bash
+cd Backend
+
+# Install dependencies from uv.lock (creates .venv)
+uv sync
+
+# Configure environment
+cp .env.example .env
+# Edit .env with your Fuseki URL and frontend origin (see Environment Variables)
+
+# Run the API (use the app module, not Backend/main.py)
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+- API root: `http://localhost:8000/`
+- Interactive docs (Swagger UI): `http://localhost:8000/docs`
+- Health check: `http://localhost:8000/api/health`
+
+`Backend/main.py` is a placeholder script only; the FastAPI application lives in `Backend/app/main.py`.
+
+### 3. Frontend
+
+```bash
+cd frontend
+
+npm install
+
+# Configure the API base URL
+cp .env.example .env
+# Set VITE_API_BASE_URL=http://localhost:8000/api
+
+npm run dev
+```
+
+Open `http://localhost:5173` in a browser. The dashboard loads summary, trends, and rankings from the backend.
+
+---
+
+## Environment Variables
+
+### Backend — `Backend/.env`
+
+| Variable | Description | Example |
+|---|---|---|
+| `FRONTEND_URL` | Allowed CORS origin for the frontend | `http://localhost:5173` |
+| `FUSEKI_BASE_URL` | Base URL of the Fuseki server | `http://localhost:3030` |
+| `FUSEKI_DATASET` | Dataset name | `paddycultivation` |
+| `FUSEKI_QUERY_URL` | SPARQL query endpoint | `http://localhost:3030/paddycultivation/query` |
+| `FUSEKI_UPDATE_URL` | SPARQL update endpoint | `http://localhost:3030/paddycultivation/update` |
+
+### Frontend — `frontend/.env`
+
+| Variable | Description | Example |
+|---|---|---|
+| `VITE_API_BASE_URL` | Base URL of the backend API, **including** `/api` | `http://localhost:8000/api` |
+
+Both projects load configuration with `python-dotenv` / Vite env loading. Real `.env` files are gitignored; only `.env.example` templates are committed.
+
+---
+
+## API Reference
+
+Base URL: `http://localhost:8000`
+
+| Method | Endpoint | Description | Query Parameters |
+|---|---|---|---|
+| GET | `/` | API welcome message | — |
+| GET | `/api/health` | Health check (`{"status": "healthy"}`) | — |
+| GET | `/api/dashboard/summary` | Latest national season summary | — |
+| GET | `/api/dashboard/national-trends` | National production/yield/extent history sorted chronologically | — |
+| GET | `/api/dashboard/top-districts` | Districts ranked by total production (MT) | `limit` (1–25, default 10), `season_id` (optional) |
+| GET | `/api/dashboard/yield-ranking` | Districts ranked by average yield (kg/ha) | `limit` (1–25, default 10), `season_id` (optional) |
+
+**Response shapes**
+
+- `DashboardSummary`: `season`, `production_mt`, `average_yield_kg_per_ha`, `harvested_extent_ha`, `sown_extent_ha`
+- `NationalTrend[]`: `season`, `production_mt`, `average_yield_kg_per_ha`, `harvested_extent_ha`
+- `DistrictRanking[]`: `district`, `production_mt`, `average_yield_kg_per_ha`, `harvested_extent_ha`
+
+**Notes**
+
+- If `season_id` is omitted, district rankings use the latest season found in the ontology. When supplied it must be a local season identifier matching `[A-Za-z0-9_]+`, e.g. `Maha_2024_2025` or `Yala_2023` (invalid values return `400`).
+- Upstream Fuseki/database failures return `502` with a descriptive `detail`.
+
+---
+
+## Frontend Routes and Scripts
+
+| Route | Page | Status |
+|---|---|---|
+| `/` | Dashboard | Implemented |
+| `/analytics` | Analytics | Placeholder |
+| `/districts` | Districts | Placeholder |
+| `/varieties` | Rice Varieties | Placeholder |
+| `/irrigation` | Irrigation | Placeholder |
+| `/knowledge-graph` | Knowledge Graph | Placeholder |
+| `/semantic-search` | Semantic Search | Placeholder |
+
+| npm script | Purpose |
+|---|---|
+| `npm run dev` | Start the Vite dev server with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+
+The Vite config defines the `@` alias pointing to `frontend/src`, so imports like `@/components/...` resolve to `frontend/src/components/...`. (Note: a few source files import `@/services/...` and `@/pages/...` while the folders are named `Services` and `Pages`; this works on case-insensitive filesystems such as Windows but should be normalised for Linux/macOS.)
+
+---
+
+## Testing
+
+Integration tests verify the Fuseki server, dataset access, SPARQL querying, ontology triple count, and resource retrieval. They require a running Fuseki instance with the ontology loaded and `Backend/.env` configured.
+
+From the repository root:
+
+```bash
+pytest tests/test_fuseki.py -v
+```
+
+The tests read `FUSEKI_BASE_URL`, `FUSEKI_DATASET`, and `FUSEKI_QUERY_URL` from the backend settings.
+
+---
+
+## Data Sources
+
+All statistics and variety facts are attributed inside the ontology:
+
+- **Department of Census and Statistics (DCS):** paddy statistics for 2021 Yala, 2023 Yala, 2024/2025 Maha, and national figures (2017–2025).
+- **Department of Agriculture (DOA) / RRDI:** rice variety characteristics for `At 362`, `Bg 252`, `Bg 300`, `Bg 350`, and `Bg 352`.
+
+See [Docs/PaddyCultivationLK_Data_Sources.md](Docs/PaddyCultivationLK_Data_Sources.md) for the full table of links and conversion factors.
+
+---
+
+## Roadmap
+
+- [x] Paddy cultivation ontology (`PaddyCultivationLK.ttl`)
+- [x] Fuseki dataset integration + tests
+- [x] Dashboard API endpoints
+- [x] Dashboard UI with national overview, trends, and rankings
+- [ ] Analytics page
+- [ ] Districts page
+- [ ] Rice Varieties page
+- [ ] Irrigation page
+- [ ] Knowledge Graph visualization
+- [ ] Semantic Search over the ontology
+- [ ] Season selector and district filtering in the UI
