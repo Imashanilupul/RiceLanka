@@ -242,6 +242,8 @@ Base URL: `http://localhost:8000`
 | GET | `/api/records` | District paddy statistics records, newest season first | `district_id`, `season_id` (optional), `limit` (1–200, default 100), `offset` |
 | GET | `/api/records/{record_id}` | Single district record with its irrigation breakdown | — |
 | GET | `/api/irrigation` | Irrigation statistics by district and season | `district_id`, `season_id`, `irrigation_system_id` (optional), `limit` (1–300, default 100), `offset` |
+| GET | `/api/irrigation/types` | Irrigation system types with aggregated statistics | `district_id`, `season_id` (optional) |
+| GET | `/api/irrigation/compare` | Compare irrigation system types | `irrigation_system_ids` (comma-separated or repeated), `district_id`, `season_id` (optional) |
 | GET | `/api/irrigation/{record_id}` | Single irrigation record | — |
 | GET | `/api/varieties` | All paddy varieties with traits and sources | `district_id`, `grain_shape_id`, `pericarp_colour_id`, `min_maturity_days`, `max_maturity_days`, `min_yield_t_per_ha`, `max_yield_t_per_ha`, `recommended_for`, `search` (all optional) |
 | GET | `/api/varieties/filters` | Available filter options (districts, grain shapes, pericarp colours) and numeric ranges | — |
