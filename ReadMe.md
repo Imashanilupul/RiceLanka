@@ -251,6 +251,10 @@ Base URL: `http://localhost:8000`
 | GET | `/api/statistics/national` | National paddy statistics by season, newest first | `season_id` (optional) |
 | GET | `/api/statistics/national/{season_id}` | National paddy statistics for a single season | — |
 | GET | `/api/statistics/districts` | District paddy statistics | `district_id`, `season_id` (optional), `limit` (1–300, default 100), `offset` |
+| GET | `/api/semantic-search` | Ontology entity search with relevance scoring and facets | `q` or `query`, `entity_type` (optional), `limit` (1–100, default 20) |
+| GET | `/api/semantic-search/suggestions` | Search suggestions for an ontology term | `q` or `query`, `entity_type` (optional), `limit` (1–25, default 10) |
+| GET | `/api/semantic-search/schema` | Ontology classes and properties | `search` or `q` (optional) |
+| GET | `/api/semantic-search/discover/{entity_id}` | Entity types, properties and relationships | — |
 | GET | `/api/varieties` | All paddy varieties with traits and sources | `district_id`, `grain_shape_id`, `pericarp_colour_id`, `min_maturity_days`, `max_maturity_days`, `min_yield_t_per_ha`, `max_yield_t_per_ha`, `recommended_for`, `search` (all optional) |
 | GET | `/api/varieties/filters` | Available filter options (districts, grain shapes, pericarp colours) and numeric ranges | — |
 | GET | `/api/varieties/compare` | Compare varieties side by side | `variety_ids` (comma-separated or repeated, e.g. `At362,Bg252`) |

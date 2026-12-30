@@ -8,6 +8,7 @@ from app.routes.districts import router as districtsRouter
 from app.routes.irrigation import router as irrigationRouter
 from app.routes.records import router as recordsRouter
 from app.routes.seasons import router as seasonsRouter
+from app.routes.semantic_search import router as semanticSearchRouter
 from app.routes.statistics import router as statisticsRouter
 from app.routes.varieties import router as varietiesRouter
 
@@ -68,5 +69,10 @@ app.include_router(
 
 app.include_router(
     statisticsRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    semanticSearchRouter,
     prefix="/api",
 )

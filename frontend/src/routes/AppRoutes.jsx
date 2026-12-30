@@ -4,6 +4,7 @@ import Analytics from "@/pages/Analytics";
 import Districts from "@/pages/Districts";
 import Varieties from "@/pages/Varieties";
 import Irrigation from "@/pages/Irrigation";
+import SemanticSearch from "@/pages/SemanticSearch";
 
 function Placeholder({ title }) {
   return (
@@ -28,10 +29,7 @@ export default function AppRoutes() {
         path="/knowledge-graph"
         element={<Placeholder title="Knowledge Graph" />}
       />
-      <Route
-        path="/semantic-search"
-        element={<Placeholder title="Semantic Search" />}
-      />
+      <Route path="/semantic-search" element={<SemanticSearch />} />
     </Routes>
   );
 }
