@@ -1,63 +1,17 @@
-import re
-
 from app.services.fuseki_service import execute_select_query
-
-PREFIXES = """
-PREFIX : <http://example.org/paddycultivationlk#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-"""
-
-
-def get_value(binding: dict, key: str, default=None):
-    """Safely extract a value from a SPARQL binding."""
-    item = binding.get(key)
-    return item["value"] if item else default
-
-
-def get_number(binding: dict, key: str):
-    """Convert a SPARQL numeric value into a Python float."""
-    value = get_value(binding, key)
-    return float(value) if value is not None else None
-
-
-def season_sort_key(season_uri: str):
-    """
-    Sort season identifiers chronologically.
-
-    Examples:
-        Maha_2023_2024
-        Yala_2024
-        Maha_2024_2025
-    """
-    local_name = season_uri.rsplit("#", 1)[-1].rsplit("/", 1)[-1]
-
-    years = [int(x) for x in re.findall(r"\d{4}", local_name)]
-
-    end_year = max(years) if years else 0
-
-    # Maha occurs after Yala when both have the same ending year.
-    season_rank = 1 if "Maha" in local_name else 0
-
-    return end_year, season_rank
-
-
-def latest_season(records: list[dict]) -> dict | None:
-    if not records:
-        return None
-
-    return max(
-        records,
-        key=lambda record: season_sort_key(get_value(record, "season", "")),
-    )
+from app.services.ontology_utils import (
+    PREFIXES,
+    get_number,
+    get_value,
+    latest_season,
+    safe_resource_uri,
+    season_sort_key,
+)
 
 
 def safe_season_uri(season_id: str) -> str:
     """Prevent arbitrary SPARQL injection through season identifiers."""
-    if not re.fullmatch(r"[A-Za-z0-9_]+", season_id):
-        raise ValueError("Invalid season identifier")
-
-    return f"<http://example.org/paddycultivationlk#{season_id}>"
+    return safe_resource_uri(season_id, "season identifier")
 
 
 async def get_national_records() -> list[dict]:
