@@ -2,11 +2,17 @@
 
 **RiceLanka** is an ontological information system for Sri Lankan paddy cultivation. It combines a formal RDF/OWL ontology, an Apache Jena Fuseki SPARQL endpoint, a FastAPI backend, and a React dashboard to make national and district-level paddy statistics explorable through a knowledge graph.
 
+![Ontology](https://img.shields.io/badge/Ontology-RDF%2FOWL-2F855A)
+![Backend](https://img.shields.io/badge/Backend-FastAPI-009688)
+![Frontend](https://img.shields.io/badge/Frontend-React%2019-61DAFB)
+![Graph Store](https://img.shields.io/badge/Graph%20Store-Apache%20Jena%20Fuseki-173D2B)
+
 ---
 
 ## Table of Contents
 
 - [Features](#features)
+- [Architecture](#architecture)
 - [Project Structure](#project-structure)
 - [Ontology Overview](#ontology-overview)
 - [Tech Stack](#tech-stack)
@@ -20,38 +26,58 @@
 - [Frontend Routes and Scripts](#frontend-routes-and-scripts)
 - [Testing](#testing)
 - [Data Sources](#data-sources)
-- [Roadmap](#roadmap)
 
 ---
 
 ## Features
 
-- **Dashboard overview** — latest national season summary: total production (MT), average yield (kg/ha), harvested extent (ha), and sown extent (ha).
-- **National production trends** — historical production across recorded Maha/Yala seasons shown as an area chart.
-- **Top production districts** — districts ranked by paddy production (horizontal bar chart).
-- **District yield ranking** — districts ranked by average yield per hectare (table).
+- **Dashboard** — latest national season summary (production, average yield, harvested extent, sown extent), historical production trends, top production districts, and district yield rankings.
+- **Analytics** — national and district-level statistics with season filtering, comparisons, and charts.
+- **Districts** — district profiles with province, latest season summary, paddy records, irrigation records, and recommended varieties.
+- **Rice Varieties** — variety catalogue with traits, recommended districts, sources, filtering, and side-by-side comparison.
+- **Irrigation** — irrigation statistics by district and season, irrigation system types, and system comparisons.
+- **Knowledge Graph** — browse ontology classes, properties, individuals, and relations, with an interactive node-link visualization in ontology, instance, and full-graph modes.
+- **Semantic Search** — ontology-aware entity search with relevance scoring, suggestions, schema browsing, and entity discovery.
 - **Semantic data layer** — all figures are read from the `PaddyCultivationLK` ontology via SPARQL rather than a relational database.
 - **Health endpoints** — root and `/api/health` endpoints for quick connectivity checks.
-- **Planned modules** — Analytics, Districts, Rice Varieties, Irrigation, Knowledge Graph, and Semantic Search pages (currently placeholder routes).
+
+---
+
+## Architecture
+
+```text
+React dashboard (Vite)
+        │  Axios /api/*
+        ▼
+FastAPI backend (routes → services → schemas)
+        │  SPARQL 1.1 SELECT queries
+        ▼
+Apache Jena Fuseki (PaddyCultivationLK dataset)
+        │
+        ▼
+Ontology/PaddyCultivationLK.ttl (RDF/OWL Turtle)
+```
+
+The backend follows a layered structure: FastAPI routes handle HTTP concerns, services execute SPARQL queries and shape results, and Pydantic schemas define response models.
 
 ---
 
 ## Project Structure
 
-```
+```text
 RiceLanka/
 ├── Ontology/
 │   ├── PaddyCultivationLK.ttl      # Main RDF/OWL ontology (Turtle)
 │   └── tankcascade.properties      # Protégé/JDBC connection file (no credentials)
 ├── Backend/
 │   ├── app/
-│   │   ├── main.py                 # FastAPI app, CORS, health/root routes
+│   │   ├── main.py                 # FastAPI app, CORS, router registration
 │   │   ├── config.py               # Environment settings loader
-│   │   ├── routes/dashboard.py     # /api/dashboard endpoints
-│   │   ├── services/
-│   │   │   ├── fuseki_service.py   # SPARQL SELECT execution via httpx
-│   │   │   └── dashboard_service.py# SPARQL queries + response shaping
-│   │   └── schemas/dashboard.py    # Pydantic response models
+│   │   ├── routes/                 # API routers (dashboard, districts, records,
+│   │   │                           #   irrigation, seasons, statistics, varieties,
+│   │   │                           #   semantic_search, graph)
+│   │   ├── services/               # SPARQL services + Fuseki execution + ontology utils
+│   │   └── schemas/                # Pydantic response models
 │   ├── main.py                     # Placeholder entry point (not the API)
 │   ├── pyproject.toml              # Dependencies (uv)
 │   ├── uv.lock
@@ -62,9 +88,10 @@ RiceLanka/
 │   │   ├── App.jsx                 # Layout shell (Sidebar + Navbar + routes)
 │   │   ├── main.jsx                # React entry point + BrowserRouter
 │   │   ├── routes/AppRoutes.jsx    # Route definitions
-│   │   ├── Pages/Dashboard.jsx     # Dashboard page (charts/tables)
+│   │   ├── Pages/                  # Dashboard, Analytics, Districts, Varieties,
+│   │   │                           #   Irrigation, KnowledgeGraph, SemanticSearch
 │   │   ├── Components/             # Sidebar, Navbar, SummaryCard, ui/*
-│   │   ├── Services/               # Axios API client + dashboard service
+│   │   ├── Services/               # Axios API client + per-module services
 │   │   └── lib/utils.js
 │   ├── package.json
 │   ├── vite.config.js              # Vite + React + Tailwind + "@" alias
@@ -86,14 +113,14 @@ RiceLanka/
 The knowledge graph is defined in `Ontology/PaddyCultivationLK.ttl` (Turtle).
 
 - **Base namespace:** `http://example.org/paddycultivationlk#` (prefix `:`)
-- **Size:** ~2,200 lines; 32 OWL classes, 32 properties (object + datatype), and individuals for districts, seasons, records, irrigation schemes, varieties, data sources, and farming activities.
+- **Size:** ~2,200 lines; 32 OWL classes, 32 properties (16 object and 16 datatype), and 186 individuals covering districts, seasons, records, irrigation schemes, varieties, data sources, and farming activities.
 - **Key classes:**
-  - Records: `PaddyStatisticRecord`, `DistrictSeasonRecord`, `NationalSeasonRecord`, `IrrigationRecord`
-  - Geographic: `Country`, `Province`, `District`, `AdministrativeArea`
-  - Cultivation: `CultivationSeason`, `MahaSeason`, `YalaSeason`, `PaddyVariety`, `FarmingActivity` (`LandPreparation`, `Sowing`, `Harvesting`, `FertilizerApplication`, `PestControl`, `WeedControl`), `Farmer`
-  - Irrigation: `IrrigationSystem`, `MajorIrrigationScheme`, `MinorIrrigationScheme`, `RainfedSystem`
-  - Descriptors: `GrainShape`, `PericarpColour`, `DataSource`
-  - Inferred/derived: `HighYieldDistrict`, `HighYieldRecord`, `LowYieldRecord`, `MajorProductionRecord`, `RainfedDominantRecord`
+  - **Records:** `PaddyStatisticRecord`, `DistrictSeasonRecord`, `NationalSeasonRecord`, `IrrigationRecord`
+  - **Geographic:** `Country`, `Province`, `District`, `AdministrativeArea`
+  - **Cultivation:** `CultivationSeason`, `MahaSeason`, `YalaSeason`, `PaddyVariety`, `FarmingActivity` (`LandPreparation`, `Sowing`, `Harvesting`, `FertilizerApplication`, `PestControl`, `WeedControl`), `Farmer`
+  - **Irrigation:** `IrrigationSystem`, `MajorIrrigationScheme`, `MinorIrrigationScheme`, `RainfedSystem`
+  - **Descriptors:** `GrainShape`, `PericarpColour`, `DataSource`
+  - **Inferred/derived:** `HighYieldDistrict`, `HighYieldRecord`, `LowYieldRecord`, `MajorProductionRecord`, `RainfedDominantRecord`
 - **Coverage:** 27 district-season records, 10 national-season records, 25 districts, and 5 paddy varieties (`At 362`, `Bg 252`, `Bg 300`, `Bg 350`, `Bg 352`). Seasons include Maha and Yala across multiple years (e.g. `Yala_2023`, `Maha_2024_2025`).
 - **Units:** District metric values are converted from DCS imperial tables (`1 acre = 0.40468564 ha`, `1 bushel of paddy = 20.87 kg`). Records carry both imperial and metric fields.
 - **Version:** `1.0 (2026-12-29)`.
@@ -199,7 +226,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173` in a browser. The dashboard loads summary, trends, and rankings from the backend.
+Open `http://localhost:5173` in a browser. The dashboard loads summary, trends, rankings, and module data from the backend.
 
 ---
 
@@ -229,6 +256,8 @@ Both projects load configuration with `python-dotenv` / Vite env loading. Real `
 
 Base URL: `http://localhost:8000`
 
+### Dashboard, Records & Geography
+
 | Method | Endpoint | Description | Query Parameters |
 |---|---|---|---|
 | GET | `/` | API welcome message | — |
@@ -241,14 +270,40 @@ Base URL: `http://localhost:8000`
 | GET | `/api/districts/{district_id}` | District detail with records, irrigation records, and varieties | — |
 | GET | `/api/records` | District paddy statistics records, newest season first | `district_id`, `season_id` (optional), `limit` (1–200, default 100), `offset` |
 | GET | `/api/records/{record_id}` | Single district record with its irrigation breakdown | — |
+
+### Irrigation, Seasons & Statistics
+
+| Method | Endpoint | Description | Query Parameters |
+|---|---|---|---|
 | GET | `/api/irrigation` | Irrigation statistics by district and season | `district_id`, `season_id`, `irrigation_system_id` (optional), `limit` (1–300, default 100), `offset` |
 | GET | `/api/irrigation/types` | Irrigation system types with aggregated statistics | `district_id`, `season_id` (optional) |
 | GET | `/api/irrigation/compare` | Compare irrigation system types | `irrigation_system_ids` (comma-separated or repeated), `district_id`, `season_id` (optional) |
 | GET | `/api/irrigation/{record_id}` | Single irrigation record | — |
+| GET | `/api/seasons` | Cultivation seasons with national and district coverage | — |
+| GET | `/api/seasons/{season_id}` | Season detail with national and district statistics | — |
+| GET | `/api/statistics` | Combined national and district statistics | `season_id` (optional), `limit` (1–300, default 100), `offset` |
+| GET | `/api/statistics/national` | National paddy statistics by season, newest first | `season_id` (optional) |
+| GET | `/api/statistics/national/{season_id}` | National paddy statistics for a single season | — |
+| GET | `/api/statistics/districts` | District paddy statistics | `district_id`, `season_id` (optional), `limit` (1–300, default 100), `offset` |
+
+### Varieties, Semantic Search & Knowledge Graph
+
+| Method | Endpoint | Description | Query Parameters |
+|---|---|---|---|
 | GET | `/api/varieties` | All paddy varieties with traits and sources | `district_id`, `grain_shape_id`, `pericarp_colour_id`, `min_maturity_days`, `max_maturity_days`, `min_yield_t_per_ha`, `max_yield_t_per_ha`, `recommended_for`, `search` (all optional) |
-| GET | `/api/varieties/filters` | Available filter options (districts, grain shapes, pericarp colours) and numeric ranges | — |
+| GET | `/api/varieties/filters` | Available filter options and numeric ranges | — |
 | GET | `/api/varieties/compare` | Compare varieties side by side | `variety_ids` (comma-separated or repeated, e.g. `At362,Bg252`) |
 | GET | `/api/varieties/{variety_id}` | Single paddy variety | — |
+| GET | `/api/semantic-search` | Ontology entity search with relevance scoring and facets | `q` or `query`, `entity_type` (optional), `limit` (1–100, default 20) |
+| GET | `/api/semantic-search/suggestions` | Search suggestions for an ontology term | `q` or `query`, `entity_type` (optional), `limit` (1–25, default 10) |
+| GET | `/api/semantic-search/schema` | Ontology classes and properties | `search` or `q` (optional) |
+| GET | `/api/semantic-search/discover/{entity_id}` | Entity types, properties and relationships | — |
+| GET | `/api/graph` | Knowledge graph overview counts and property type breakdown | — |
+| GET | `/api/graph/classes` | Ontology classes with parents, descriptions, instance and property counts | `search` (optional) |
+| GET | `/api/graph/properties` | Ontology properties with domains, ranges and usage counts | `search`, `property_type` (optional) |
+| GET | `/api/graph/individuals` | Knowledge graph individuals with types and relation counts | `type_id` or `class_id`, `search` (optional), `limit` (1–500, default 100), `offset` |
+| GET | `/api/graph/relations` | Object-property relations between individuals | `property_id`, `source_id`, `target_id`, `search` (optional), `limit` (1–500, default 100), `offset` |
+| GET | `/api/graph/visualization` | Graph nodes and edges for visualization | `mode` (`full`, `ontology`, `instances`; default `full`), `class_id` or `type_id`, `property_id`, `search` (optional), `limit` (1–500, default 200) |
 
 **Response shapes**
 
@@ -265,15 +320,15 @@ Base URL: `http://localhost:8000`
 
 ## Frontend Routes and Scripts
 
-| Route | Page | Status |
-|---|---|---|
-| `/` | Dashboard | Implemented |
-| `/analytics` | Analytics | Placeholder |
-| `/districts` | Districts | Implemented |
-| `/varieties` | Rice Varieties | Placeholder |
-| `/irrigation` | Irrigation | Placeholder |
-| `/knowledge-graph` | Knowledge Graph | Placeholder |
-| `/semantic-search` | Semantic Search | Placeholder |
+| Route | Page |
+|---|---|
+| `/` | Dashboard |
+| `/analytics` | Analytics |
+| `/districts` | Districts |
+| `/varieties` | Rice Varieties |
+| `/irrigation` | Irrigation |
+| `/knowledge-graph` | Knowledge Graph |
+| `/semantic-search` | Semantic Search |
 
 | npm script | Purpose |
 |---|---|
@@ -282,7 +337,7 @@ Base URL: `http://localhost:8000`
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
 
-The Vite config defines the `@` alias pointing to `frontend/src`, so imports like `@/components/...` resolve to `frontend/src/components/...`. (Note: a few source files import `@/services/...` and `@/pages/...` while the folders are named `Services` and `Pages`; this works on case-insensitive filesystems such as Windows but should be normalised for Linux/macOS.)
+The Vite config defines the `@` alias pointing to `frontend/src`, so imports like `@/components/...` resolve to `frontend/src/components/...`.
 
 ---
 
@@ -308,19 +363,3 @@ All statistics and variety facts are attributed inside the ontology:
 - **Department of Agriculture (DOA) / RRDI:** rice variety characteristics for `At 362`, `Bg 252`, `Bg 300`, `Bg 350`, and `Bg 352`.
 
 See [Docs/PaddyCultivationLK_Data_Sources.md](Docs/PaddyCultivationLK_Data_Sources.md) for the full table of links and conversion factors.
-
----
-
-## Roadmap
-
-- [x] Paddy cultivation ontology (`PaddyCultivationLK.ttl`)
-- [x] Fuseki dataset integration + tests
-- [x] Dashboard API endpoints
-- [x] Dashboard UI with national overview, trends, and rankings
-- [ ] Analytics page
-- [ ] Districts page
-- [ ] Rice Varieties page
-- [ ] Irrigation page
-- [ ] Knowledge Graph visualization
-- [ ] Semantic Search over the ontology
-- [ ] Season selector and district filtering in the UI
