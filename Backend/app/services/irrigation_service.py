@@ -9,6 +9,8 @@ from app.services.ontology_utils import (
     season_sort_key,
 )
 
+MAX_COMPARISON_TYPES = 10
+
 
 def _shape_irrigation_record(binding: dict) -> dict:
     district_uri = get_value(binding, "district", "")
@@ -165,3 +167,152 @@ async def get_irrigation_record(record_id: str) -> dict | None:
         return None
 
     return _shape_irrigation_record(bindings[0])
+
+
+def _mean(values: list[float]) -> float | None:
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+
+def _sum_optional(values: list[float]) -> float | None:
+    if not values:
+        return None
+    return sum(values)
+
+
+def _sum_optional_int(values: list[int]) -> int | None:
+    if not values:
+        return None
+    return sum(values)
+
+
+def _build_irrigation_types(records: list[dict]) -> list[dict]:
+    grouped: dict[str, dict] = {}
+    seen_records: set[str] = set()
+
+    for record in records:
+        record_id = record.get("record_id")
+        if record_id:
+            if record_id in seen_records:
+                continue
+            seen_records.add(record_id)
+
+        system_id = record.get("irrigation_system_id")
+        if not system_id:
+            continue
+
+        entry = grouped.setdefault(
+            system_id,
+            {
+                "irrigation_system_id": system_id,
+                "irrigation_system": (
+                    record.get("irrigation_system") or system_id
+                ),
+                "_records": 0,
+                "_districts": set(),
+                "_seasons": set(),
+                "_yield_kg": [],
+                "_yield_bu": [],
+                "_harvested_ha": [],
+                "_harvested_acres": [],
+                "_sown_ha": [],
+                "_sown_acres": [],
+            },
+        )
+
+        entry["_records"] += 1
+
+        if record.get("district_id"):
+            entry["_districts"].add(record["district_id"])
+        if record.get("season_id"):
+            entry["_seasons"].add(record["season_id"])
+
+        if record.get("average_yield_kg_per_ha") is not None:
+            entry["_yield_kg"].append(record["average_yield_kg_per_ha"])
+        if record.get("average_yield_bu_per_acre") is not None:
+            entry["_yield_bu"].append(record["average_yield_bu_per_acre"])
+        if record.get("harvested_extent_ha") is not None:
+            entry["_harvested_ha"].append(record["harvested_extent_ha"])
+        if record.get("harvested_extent_acres") is not None:
+            entry["_harvested_acres"].append(record["harvested_extent_acres"])
+        if record.get("sown_extent_ha") is not None:
+            entry["_sown_ha"].append(record["sown_extent_ha"])
+        if record.get("sown_extent_acres") is not None:
+            entry["_sown_acres"].append(record["sown_extent_acres"])
+
+    results = []
+
+    for entry in grouped.values():
+        results.append(
+            {
+                "irrigation_system_id": entry["irrigation_system_id"],
+                "irrigation_system": entry["irrigation_system"],
+                "record_count": entry["_records"],
+                "district_count": len(entry["_districts"]),
+                "season_count": len(entry["_seasons"]),
+                "average_yield_kg_per_ha": _mean(entry["_yield_kg"]),
+                "average_yield_bu_per_acre": _mean(entry["_yield_bu"]),
+                "harvested_extent_ha": _sum_optional(entry["_harvested_ha"]),
+                "harvested_extent_acres": _sum_optional_int(
+                    entry["_harvested_acres"]
+                ),
+                "sown_extent_ha": _sum_optional(entry["_sown_ha"]),
+                "sown_extent_acres": _sum_optional_int(entry["_sown_acres"]),
+            }
+        )
+
+    results.sort(key=lambda item: item["irrigation_system"])
+    return results
+
+
+async def get_irrigation_types(
+    district_id: str | None = None,
+    season_id: str | None = None,
+) -> list[dict]:
+    records = await get_irrigation_records(
+        district_id=district_id,
+        season_id=season_id,
+    )
+    return _build_irrigation_types(records)
+
+
+async def compare_irrigation_types(
+    irrigation_system_ids: list[str] | None = None,
+    district_id: str | None = None,
+    season_id: str | None = None,
+) -> list[dict]:
+    selected_ids: list[str] = []
+
+    for system_id in irrigation_system_ids or []:
+        cleaned = system_id.strip()
+        if not cleaned or cleaned in selected_ids:
+            continue
+
+        safe_resource_uri(cleaned, "irrigation system identifier")
+        selected_ids.append(cleaned)
+
+    if len(selected_ids) > MAX_COMPARISON_TYPES:
+        raise ValueError(
+            f"At most {MAX_COMPARISON_TYPES} irrigation system types can be compared"
+        )
+
+    records = await get_irrigation_records(
+        district_id=district_id,
+        season_id=season_id,
+    )
+    types = _build_irrigation_types(records)
+
+    if not selected_ids:
+        return types
+
+    by_id = {
+        irrigation_type["irrigation_system_id"]: irrigation_type
+        for irrigation_type in types
+    }
+
+    return [
+        by_id[system_id]
+        for system_id in selected_ids
+        if system_id in by_id
+    ]
