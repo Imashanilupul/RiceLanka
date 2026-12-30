@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Dashboard from "@/pages/Dashboard";
 import Districts from "@/pages/Districts";
+import Varieties from "@/pages/Varieties";
 
 function Placeholder({ title }) {
   return (
@@ -19,7 +20,7 @@ export default function AppRoutes() {
       <Route path="/" element={<Dashboard />} />
       <Route path="/analytics" element={<Placeholder title="Analytics" />} />
       <Route path="/districts" element={<Districts />} />
-      <Route path="/varieties" element={<Placeholder title="Rice Varieties" />} />
+      <Route path="/varieties" element={<Varieties />} />
       <Route path="/irrigation" element={<Placeholder title="Irrigation" />} />
       <Route
         path="/knowledge-graph"

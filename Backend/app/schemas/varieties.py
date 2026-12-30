@@ -16,3 +16,23 @@ class Variety(BaseModel):
     widely_cultivated_in_ids: list[str] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
     source_urls: list[str] = Field(default_factory=list)
+
+
+class FilterOption(BaseModel):
+    id: str
+    name: str
+
+
+class NumericRange(BaseModel):
+    min: float | None = None
+    max: float | None = None
+
+
+class VarietyFilters(BaseModel):
+    districts: list[FilterOption] = Field(default_factory=list)
+    grain_shapes: list[FilterOption] = Field(default_factory=list)
+    pericarp_colours: list[FilterOption] = Field(default_factory=list)
+    recommended_for: list[str] = Field(default_factory=list)
+    maturity_days: NumericRange = Field(default_factory=NumericRange)
+    release_years: NumericRange = Field(default_factory=NumericRange)
+    reported_yield_t_per_ha: NumericRange = Field(default_factory=NumericRange)
