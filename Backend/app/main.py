@@ -7,6 +7,8 @@ from app.routes.dashboard import router as dashboardRouter
 from app.routes.districts import router as districtsRouter
 from app.routes.irrigation import router as irrigationRouter
 from app.routes.records import router as recordsRouter
+from app.routes.seasons import router as seasonsRouter
+from app.routes.statistics import router as statisticsRouter
 from app.routes.varieties import router as varietiesRouter
 
 app = FastAPI(
@@ -56,5 +58,15 @@ app.include_router(
 
 app.include_router(
     varietiesRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    seasonsRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    statisticsRouter,
     prefix="/api",
 )
