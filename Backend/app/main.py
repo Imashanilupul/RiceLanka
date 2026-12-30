@@ -5,6 +5,7 @@ from app.config import settings
 
 from app.routes.dashboard import router as dashboardRouter
 from app.routes.districts import router as districtsRouter
+from app.routes.graph import router as graphRouter
 from app.routes.irrigation import router as irrigationRouter
 from app.routes.records import router as recordsRouter
 from app.routes.seasons import router as seasonsRouter
@@ -44,6 +45,11 @@ app.include_router(
 
 app.include_router(
     districtsRouter,
+    prefix="/api",
+)
+
+app.include_router(
+    graphRouter,
     prefix="/api",
 )
 

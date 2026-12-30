@@ -32,7 +32,7 @@
 - **District yield ranking** — districts ranked by average yield per hectare (table).
 - **Semantic data layer** — all figures are read from the `PaddyCultivationLK` ontology via SPARQL rather than a relational database.
 - **Health endpoints** — root and `/api/health` endpoints for quick connectivity checks.
-- **Planned modules** — Analytics, Districts, Rice Varieties, Irrigation, Knowledge Graph, and Semantic Search pages (currently placeholder routes).
+- **Implemented modules** — Analytics, Districts, Rice Varieties, Irrigation, Knowledge Graph, and Semantic Search pages.
 
 ---
 
@@ -255,6 +255,12 @@ Base URL: `http://localhost:8000`
 | GET | `/api/semantic-search/suggestions` | Search suggestions for an ontology term | `q` or `query`, `entity_type` (optional), `limit` (1–25, default 10) |
 | GET | `/api/semantic-search/schema` | Ontology classes and properties | `search` or `q` (optional) |
 | GET | `/api/semantic-search/discover/{entity_id}` | Entity types, properties and relationships | — |
+| GET | `/api/graph` | Knowledge graph overview counts and property type breakdown | — |
+| GET | `/api/graph/classes` | Ontology classes with parents, descriptions, instance and property counts | `search` (optional) |
+| GET | `/api/graph/properties` | Ontology properties with domains, ranges and usage counts | `search`, `property_type` (optional) |
+| GET | `/api/graph/individuals` | Knowledge graph individuals with types and relation counts | `type_id` or `class_id`, `search` (optional), `limit` (1–500, default 100), `offset` |
+| GET | `/api/graph/relations` | Object-property relations between individuals | `property_id`, `source_id`, `target_id`, `search` (optional), `limit` (1–500, default 100), `offset` |
+| GET | `/api/graph/visualization` | Graph nodes and edges for visualization | `mode` (`full`, `ontology`, `instances`; default `full`), `class_id` or `type_id`, `property_id`, `search` (optional), `limit` (1–500, default 200) |
 | GET | `/api/varieties` | All paddy varieties with traits and sources | `district_id`, `grain_shape_id`, `pericarp_colour_id`, `min_maturity_days`, `max_maturity_days`, `min_yield_t_per_ha`, `max_yield_t_per_ha`, `recommended_for`, `search` (all optional) |
 | GET | `/api/varieties/filters` | Available filter options (districts, grain shapes, pericarp colours) and numeric ranges | — |
 | GET | `/api/varieties/compare` | Compare varieties side by side | `variety_ids` (comma-separated or repeated, e.g. `At362,Bg252`) |
@@ -278,12 +284,12 @@ Base URL: `http://localhost:8000`
 | Route | Page | Status |
 |---|---|---|
 | `/` | Dashboard | Implemented |
-| `/analytics` | Analytics | Placeholder |
+| `/analytics` | Analytics | Implemented |
 | `/districts` | Districts | Implemented |
-| `/varieties` | Rice Varieties | Placeholder |
-| `/irrigation` | Irrigation | Placeholder |
-| `/knowledge-graph` | Knowledge Graph | Placeholder |
-| `/semantic-search` | Semantic Search | Placeholder |
+| `/varieties` | Rice Varieties | Implemented |
+| `/irrigation` | Irrigation | Implemented |
+| `/knowledge-graph` | Knowledge Graph | Implemented |
+| `/semantic-search` | Semantic Search | Implemented |
 
 | npm script | Purpose |
 |---|---|
