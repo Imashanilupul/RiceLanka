@@ -12,7 +12,9 @@
 ## Table of Contents
 
 - [Features](#features)
+- [System Preview](#system-preview)
 - [Architecture](#architecture)
+- [Technical Document](#technical-document)
 - [Project Structure](#project-structure)
 - [Ontology Overview](#ontology-overview)
 - [Tech Stack](#tech-stack)
@@ -43,7 +45,15 @@
 
 ---
 
+## System Preview
+
+![RiceLanka dashboard showing the 2024/2025 Maha season summary, national production trends and top production districts](Images/RiceLanka_System_image.png)
+
+---
+
 ## Architecture
+
+![RiceLanka semantic architecture diagram: user → React + Vite frontend → FastAPI backend → Apache Jena Fuseki → PaddyCultivationLK ontology](<Images/RiceLanka Semantic_Architecture_Diagram.png>)
 
 ```text
 React dashboard (Vite)
@@ -58,7 +68,28 @@ Apache Jena Fuseki (PaddyCultivationLK dataset)
 Ontology/PaddyCultivationLK.ttl (RDF/OWL Turtle)
 ```
 
-The backend follows a layered structure: FastAPI routes handle HTTP concerns, services execute SPARQL queries and shape results, and Pydantic schemas define response models.
+RiceLanka uses a layered architecture:
+
+- **Frontend layer** — React, Vite, Tailwind CSS and shadcn/ui, providing the dashboard, analytics, district, variety, irrigation, knowledge graph and semantic search views.
+- **Backend layer** — Python and FastAPI. Routes handle HTTP concerns, services execute SPARQL queries and shape results, and Pydantic schemas define response models.
+- **Knowledge graph layer** — Apache Jena Fuseki stores the RDF data generated from the `PaddyCultivationLK` ontology and exposes a SPARQL endpoint queried by the backend.
+
+All three layers currently run as separate local services.
+
+---
+
+## Technical Document
+
+The full technical report is available at [`RiceLanka Technical Document.pdf`](RiceLanka%20Technical%20Document.pdf). It covers:
+
+- **Requirements and competency questions** — the agricultural concepts and questions the ontology is designed to answer.
+- **Ontology design and implementation** — 32 OWL classes, 16 object properties, 16 datatype properties and 186 individuals developed in Protégé.
+- **SPARQL query implementation** — national production, district-level production, rice variety, irrigation and semantic search queries.
+- **System architecture** — frontend, backend and knowledge graph layers and their local integration.
+- **Testing and results** — HermiT reasoning and consistency checks, OOPS! ontology quality evaluation, and SPARQL query execution in Fuseki.
+- **Limitations and future work** — data coverage gaps, public deployment, real-time data integration, expanded knowledge base, farmer advisory and decision-support features.
+
+Related evaluation screenshots are in `Images/` (`HermiT Resoner test.png`, `OOPS!_Test.png`).
 
 ---
 
@@ -99,6 +130,12 @@ RiceLanka/
 │   └── .env.example
 ├── Docs/
 │   └── PaddyCultivationLK_Data_Sources.md
+├── Images/
+│   ├── RiceLanka_System_image.png                 # Dashboard screenshot
+│   ├── RiceLanka Semantic_Architecture_Diagram.png # System architecture diagram
+│   ├── HermiT Resoner test.png                    # Reasoner evaluation screenshot
+│   └── OOPS!_Test.png                             # OOPS! evaluation screenshot
+├── RiceLanka Technical Document.pdf # Technical report
 ├── tests/
 │   └── test_fuseki.py              # Fuseki connection and dataset tests
 ├── apache-jena-6.4.0/              # Local Jena/Fuseki distribution (gitignored)
@@ -352,6 +389,8 @@ pytest tests/test_fuseki.py -v
 ```
 
 The tests read `FUSEKI_BASE_URL`, `FUSEKI_DATASET`, and `FUSEKI_QUERY_URL` from the backend settings.
+
+Ontology-level evaluation is documented in the [technical document](#technical-document): consistency checking with the HermiT reasoner in Protégé, ontology quality assessment with OOPS!, and SPARQL query execution against the Fuseki endpoint.
 
 ---
 
