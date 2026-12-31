@@ -26,6 +26,3 @@ District metric values were converted from the DCS imperial tables:
 - 1 acre = 0.40468564 ha
 - 1 bushel of paddy = 20.87 kg
 
-## Not sourced
-
-The file records no source for provinces, districts or farming activities.
